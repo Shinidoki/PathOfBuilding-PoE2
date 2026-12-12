@@ -16,10 +16,10 @@ Last updated: 2026-12-12.
   item bases, uniques, tree) but most new skills unwired (empty `baseFlags`, unmapped stats).
 - Work branch: **`workshop/knight-1.0`**. Never push without asking the owner.
 - The repo is a public fork: no personal names and no local paths in its files or commit messages.
-- Commits: `4e6c3ae` Worldcutter, Bloodied Blade, main-hand attack time; `0a5017f` sword skill flags,
-  Brutality, tooltip calibration; `634971e` tooltip.lua; `101fd9b` Bloodied Blade Explosion melee;
-  `d592ba8` Buried Blade, Combo Finisher, Galvanising Blades, Overchannel; `68a91f7` Summon Squire;
-  `0ddbf6a` Engage Explosion and Intimidate Shockwave melee, tooltip.lua node names.
+- Commits: `0a7eb3a` Worldcutter, Bloodied Blade, main-hand attack time; `d821fec` sword skill flags,
+  Brutality, tooltip calibration; `70446a1` tooltip.lua; `bfb3a09` Bloodied Blade Explosion melee;
+  `3487ba9` Buried Blade, Combo Finisher, Galvanising Blades, Overchannel; `3d663e6` Summon Squire;
+  `b12a76e` Engage Explosion and Intimidate Shockwave melee, tooltip.lua node names.
 
 ## How to
 
@@ -84,7 +84,7 @@ additive increase, the multiplier will drift.
   skills with `active_skill_override_turn_duration_ms 120`; poe2db shows no speed stat for either.
 - Charged Slash Readied Spin: 19% above Base in game, both 124% of base in data → `Damage MORE 19`.
 - Bloodied Blade: **one hit per use.** The tooltip's DPS is average hit × attacks per second, and the
-  data's only extra hit is "additional main hand Hit while Dual Wielding". (`4e6c3ae` had 2 hits.)
+  data's only extra hit is "additional main hand Hit while Dual Wielding". (`0a7eb3a` had 2 hits.)
 
 ## Findings
 
