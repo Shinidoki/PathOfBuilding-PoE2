@@ -62,7 +62,7 @@ Last updated: 2026-12-12.
 
 | Skill / support | Wired | Checked against game |
 |---|---|---|
-| Worldcutter (Strike, Blood, Sand) | flags; 150% more per Stage after the first, config "# of Stages on release" (`worldcutterStages`, default 3); own 2.67 s attack time | no (gem tier 11, test character not there yet) |
+| Worldcutter (Strike, Blood, Sand) | flags; 150% more per Stage after the first, config "# of Stages on release" (`worldcutterStages`, default 3); own 2.67 s attack time; Sand-Enhanced takes melee modifiers; a skill's own DoT no longer takes melee modifiers (`CalcOffence.lua`, unless `dotIsMelee`; only Blood Ground has one) | partly (gem level 13 = 11+2, Combo Finisher II, Brutality II, Concentrated Area; 2026-12-12): Strike = Blood-Enhanced hit, Strike/Sand hit ratio 6.96 exact (fork was 9.8 without melee), durations 10.56 s / 1.58 s exact. Blood Ground: game 64.4/s from base 39.95/s (×1.61); fork 59.9 (×1.5, Combo Finisher only; was 136.6 with melee). Not checked: absolute hit, attack time 2.44 s (no current import) |
 | Bloodied Blade Strikes | flags; calibrated speed −37% | exact (gem level 9) |
 | Bloodied Blade Explosion | flags incl. melee; speed −37% | exact |
 | Charged Slash Base / Readied Spin / Projectiles | flags; Spin +19% more (calibrated) | exact (gem level 10) |

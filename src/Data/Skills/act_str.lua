@@ -28507,6 +28507,7 @@ skills["WorldcutterPlayer"] = {
 			},
 			baseFlags = {
 				attack = true,
+				melee = true,
 				area = true,
 				duration = true,
 			},

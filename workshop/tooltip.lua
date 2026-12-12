@@ -48,6 +48,9 @@ for _, ga in ipairs(groups) do
     end
     io.stdout:write(string.format("   total %s - %s | AverageHit %s AverageDamage %s | Speed %s (time %s s) | crit %s | acc %s | TotalDPS %s | pen L %s F %s\n",
       r(mh.TotalMin), r(mh.TotalMax), r(mh.AverageHit), r(out.AverageDamage), string.format("%.3f", out.Speed or 0), out.Speed and string.format("%.3f", 1/out.Speed) or "-", r(out.CritChance), r(out.Accuracy or mh.Accuracy), r(out.TotalDPS), tostring(mh.LightningPenetration), tostring(mh.FirePenetration)))
+    if (out.TotalDot or 0) > 0 or out.Duration then
+      io.stdout:write(string.format("   dot %s/s (phys %s) | duration %s s\n", r(out.TotalDot), r(out.PhysicalDot), r(out.Duration)))
+    end
     local cfg = sk.weapon1Cfg or sk.skillCfg
     for _, mt in ipairs({"MORE", "INC"}) do
       for _, m in ipairs(sk.skillModList:Tabulate(mt, cfg, "Damage", "PhysicalDamage", "ElementalDamage", "LightningDamage", "FireDamage")) do

@@ -1639,7 +1639,7 @@ statMap = {
 },
 #mods
 #set WorldcutterSandPlayer
-#flags attack area duration
+#flags attack melee area duration
 statMap = {
 	["world_cutter_damage_+%_final_per_additional_stage"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst", limit = 2 }),
