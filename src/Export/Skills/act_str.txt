@@ -1350,10 +1350,10 @@ statMap = {
 
 #skill TriggeredBladePillarPlayer
 #set TriggeredBladePillarPlayer
-#flags
+#flags attack melee area
 #mods
 #set TriggeredBladePillarZapPlayer
-#flags
+#flags attack
 #mods
 #skillEnd
 

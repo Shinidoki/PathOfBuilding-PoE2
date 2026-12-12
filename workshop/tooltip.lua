@@ -1,5 +1,5 @@
 -- Compare with in-game tooltips: per-hit ranges, speed and multipliers per stat set, enemy mitigation and
--- poe.ninja config conditions off. Run from src: <PoB's LuaJIT> ../workshop/tooltip.lua <build.xml> <group> [group ...]
+-- poe.ninja config conditions off. Run from src: <PoB's LuaJIT> ../workshop/tooltip.lua <build.xml> <group[.skill]> [...]
 package.path = "./?.lua;./?/init.lua;../runtime/lua/?.lua;../runtime/lua/?/init.lua;" .. package.path
 package.preload["lua-utf8"] = function()
 	local u = {}
@@ -25,13 +25,14 @@ for _, k in ipairs({"bannerPlanted","conditionBeenHitRecently","conditionCritRec
 build.configTab:BuildModList()
 local function r(x) return x and string.format("%.1f", x) or "-" end
 local groups = {}
-for k = 2, 20 do if arg[k] then groups[#groups + 1] = tonumber(arg[k]) end end
+for k = 2, 20 do if arg[k] then groups[#groups + 1] = arg[k] end end -- "5" or "5.2" (group 5, its 2nd skill)
 local list = build.skillsTab.socketGroupList
-for _, g in ipairs(groups) do
+for _, ga in ipairs(groups) do
+  local g, a = ga:match("^(%d+)%.?(%d*)$"); g, a = tonumber(g), tonumber(a) or 1
   local sg = list[g]
-  build.mainSocketGroup = g
+  build.mainSocketGroup = g; sg.mainActiveSkill = a
   build.buildFlag = true; runCallback("OnFrame")
-  local ae = sg.displaySkillList[1].activeEffect
+  local ae = sg.displaySkillList[a].activeEffect
   local gem, id = ae.srcInstance, ae.grantedEffect.id
   for set = 1, #ae.grantedEffect.statSets do
     gem.statSet = gem.statSet or {}; gem.statSetCalcs = gem.statSetCalcs or {}

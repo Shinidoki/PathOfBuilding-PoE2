@@ -1262,6 +1262,22 @@ return function(mod, flag, skill)
 ["support_steel_infusion_elemental_damage_+%_final"] = {
 	mod("ElementalDamage", "MORE", nil),
 },
+-- Combo Finisher I/II (1.0): the skill can only be used once Combo is built, so every use gets the bonus
+["support_combo_finisher_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+-- Galvanising Blades I/II (1.0): you and allies, per supported Buried Blade within 2 m, up to 5.
+-- shortcut: counts the config's "Buried Blades in your Presence" (presence is wider than 2 m); upgrade if PoB gets a nearby-blade count
+["support_buried_blade_fountain_melee_weapon_damage_+%_final"] = {
+	mod("Damage", "MORE", nil, ModFlag.Melee + ModFlag.WeaponMelee, 0, { type = "Multiplier", var = "BuriedBladesInPresence", limit = 5 }, { type = "GlobalEffect", effectType = "Buff", effectName = "Galvanising Blades", applyMinions = true }),
+},
+-- Overchannel (1.0): more damage after channelling 1.5 s (config); empowering the next non-channelled skill is not modelled
+["support_overflowing_channel_damage_+%_final"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "Overchannelled" }),
+},
+["overflowing_channel_support_area_of_effect_+%"] = {
+	mod("AreaOfEffect", "INC", nil, 0, 0, { type = "Condition", var = "Overchannelled" }),
+},
 ["non_skill_base_all_damage_%_to_gain_as_lightning_with_spells_from_buff"] = {
 	mod("DamageGainAsLightning", "BASE", nil, ModFlag.Spell, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "StatThreshold", stat = "ManaCost", threshold = 1 }),
 },

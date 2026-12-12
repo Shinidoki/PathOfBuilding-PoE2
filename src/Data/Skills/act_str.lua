@@ -22641,6 +22641,9 @@ skills["TriggeredBladePillarPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_blade_pillar_statset_0",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 8000 },
@@ -22703,6 +22706,7 @@ skills["TriggeredBladePillarPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_blade_pillar_statset_1",
 			baseFlags = {
+				attack = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 8000 },

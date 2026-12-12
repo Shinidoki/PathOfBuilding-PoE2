@@ -1056,6 +1056,9 @@ Huge sets the radius to 11.
 	{ var = "multiplierBuriedBladesInPresence", type = "count", label = "# of Buried Blades in your Presence:", ifMult = "BuriedBladesInPresence", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:BuriedBladesInPresence", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "conditionOverchannelled", type = "check", label = "Channelled long enough for Overchannel?", ifCond = "Overchannelled", tooltip = "Overchannel: the supported skill was channelled for 1.5 s.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:Overchannelled", "FLAG", true, "Config")
+	end },
 	{ var = "multiplierNearbyCorpse", type = "count", label = "# of Nearby Corpses:", ifMult = "NearbyCorpse", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:NearbyCorpse", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
