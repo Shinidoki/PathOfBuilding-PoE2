@@ -23186,6 +23186,12 @@ skills["ChannelledBloodiedBladePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "channelled_bloodied_blade_statset_0",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
+			},
+			baseMods = {
+				skill("dpsMultiplier", 2),
 			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 120 },
@@ -23248,6 +23254,8 @@ skills["ChannelledBloodiedBladePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "channelled_bloodied_blade_statset_1",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 120 },
@@ -28300,7 +28308,15 @@ skills["WorldcutterPlayer"] = {
 			label = "Strike",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "worldcutter_statset_0",
+			statMap = {
+				["world_cutter_damage_+%_final_per_additional_stage"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst", limit = 2 }),
+				},
+			},
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "sword_slam_maximum_number_of_stages", 3 },
@@ -28365,7 +28381,16 @@ skills["WorldcutterPlayer"] = {
 			incrementalEffectiveness = 0.17000000178814,
 			damageIncrementalEffectiveness = 0.012600000016391,
 			statDescriptionScope = "worldcutter_statset_1",
+			statMap = {
+				["world_cutter_damage_+%_final_per_additional_stage"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst", limit = 2 }),
+				},
+			},
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "melee_range_+", 13 },
@@ -28427,7 +28452,15 @@ skills["WorldcutterPlayer"] = {
 			label = "Sand-Enhanced",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "worldcutter_statset_2",
+			statMap = {
+				["world_cutter_damage_+%_final_per_additional_stage"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst", limit = 2 }),
+				},
+			},
 			baseFlags = {
+				attack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "melee_range_+", 13 },

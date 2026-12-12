@@ -2692,6 +2692,10 @@ function calcs.offence(env, actor, activeSkill)
 			if skillData.CritChance then
 				source.CritChance = skillData.CritChance
 			end
+			-- skills with their own attack time (Worldcutter) ignore the weapon's, as the off hand already does
+			if skillData.attackTime then
+				source.AttackRate = 1000 / skillData.attackTime
+			end
 			t_insert(passList, {
 				label = "Main Hand",
 				source = source,

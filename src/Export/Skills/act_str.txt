@@ -1377,10 +1377,11 @@ statMap = {
 
 #skill ChannelledBloodiedBladePlayer
 #set ChannelledBloodiedBladePlayer
-#flags
+#flags attack melee area
+#baseMod skill("dpsMultiplier", 2)
 #mods
 #set ChannelledBloodiedBladeExplodePlayer
-#flags
+#flags attack area
 #mods
 #skillEnd
 
@@ -1618,13 +1619,28 @@ statMap = {
 
 #skill WorldcutterPlayer
 #set WorldcutterPlayer
-#flags
+#flags attack melee area
+statMap = {
+	["world_cutter_damage_+%_final_per_additional_stage"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst", limit = 2 }),
+	},
+},
 #mods
 #set WorldcutterBloodPlayer
-#flags
+#flags attack melee area duration
+statMap = {
+	["world_cutter_damage_+%_final_per_additional_stage"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst", limit = 2 }),
+	},
+},
 #mods
 #set WorldcutterSandPlayer
-#flags
+#flags attack area duration
+statMap = {
+	["world_cutter_damage_+%_final_per_additional_stage"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst", limit = 2 }),
+	},
+},
 #mods
 #skillEnd
 

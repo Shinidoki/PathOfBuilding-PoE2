@@ -729,6 +729,10 @@ local configSettings = {
 	{ var = "multiplierWarcryPower", type = "count", label = "Warcry Power:", ifFlag = "UsesWarcryPower", tooltip = "Power determines how strong your Warcry buffs will be, and is based on the total strength of nearby enemies.\nPower is assumed to be 20 if your target is a Boss, but you can override it here if necessary.\n\tEach Normal enemy grants 1 Power\n\tEach Magic enemy grants 2 Power\n\tEach Rare enemy grants 10 Power\n\tEach Unique enemy grants 20 Power", apply = function(val, modList, enemyModList)
 		modList:NewMod("WarcryPower", "OVERRIDE", val, "Config")
 	end },
+	{ label = "Worldcutter:", ifSkill = "Worldcutter" },
+	{ var = "worldcutterStages", type = "count", label = "# of Stages on release:", ifSkill = "Worldcutter", defaultPlaceholderState = 3, tooltip = "Worldcutter deals 150% more damage per Stage after the first, up to 3 Stages.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:WorldcutterStageAfterFirst", "BASE", val - 1, "Config")
+	end },
 	{ label = "Whirlwind Stages:", ifSkill = { "Whirlwind Lance", "Whirling Slash" } },
 	{ var = "whirlwindStages", type = "count", label = "# of Whirlwind Stages:", ifSkill = { "Whirlwind Lance", "Whirling Slash" }, apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:WhirlwindStageAfterFirst", "BASE", m_min(val - 1, 3), "Config", { type = "Condition", var = "Combat" })
