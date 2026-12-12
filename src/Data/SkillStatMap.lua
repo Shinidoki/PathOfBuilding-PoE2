@@ -1280,6 +1280,143 @@ return function(mod, flag, skill)
 ["base_skill_buff_banner_attack_speed_+%_to_apply"] = {
 	mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura" }),
 },
+-- ==== 1.0 support and spirit stats (workshop, first pass; not checked in game) ====
+["active_skill_damage_+%_final_vs_unique_enemies"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
+},
+-- Elemental Confluence
+["support_attack_skills_elemental_damage_+%_final"] = {
+	mod("ElementalDamage", "MORE", nil, ModFlag.Attack),
+},
+-- shortcut: one MORE per ailment multiplies (1.05^n, not 1+0.05n); upgrade if PoB gets an elemental-ailment count
+["support_elemental_armament_attack_damage_+%_final_per_elemental_ailment_on_target"] = {
+	mod("Damage", "MORE", nil, ModFlag.Attack, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
+	mod("Damage", "MORE", nil, ModFlag.Attack, 0, { type = "ActorCondition", actor = "enemy", var = "Chilled" }),
+	mod("Damage", "MORE", nil, ModFlag.Attack, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
+	mod("Damage", "MORE", nil, ModFlag.Attack, 0, { type = "ActorCondition", actor = "enemy", var = "Shocked" }),
+	mod("Damage", "MORE", nil, ModFlag.Attack, 0, { type = "ActorCondition", actor = "enemy", var = "Electrocuted" }),
+},
+-- Charge Inhibitor
+["support_charge_inhibitor_damage_+%_final_if_you_have_charge"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", varList = { "PowerCharge", "FrenzyCharge", "EnduranceCharge" }, threshold = 1 }),
+},
+-- Heavy Projectiles I/II
+["support_deceleration_projectile_damage_+%_final"] = {
+	mod("Damage", "MORE", nil, ModFlag.Projectile),
+},
+["support_slower_projectiles_projectile_speed_+%_final"] = {
+	mod("ProjectileSpeed", "MORE", nil),
+},
+-- Compressed Duration I/II
+["support_reduced_duration_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+["support_reduced_duration_skill_effect_duration_+%_final"] = {
+	mod("Duration", "MORE", nil),
+},
+-- Mobility
+["support_mobility_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+-- Rage I-III (0 in 1.0 data)
+["support_rage_attack_damage_+%_final"] = {
+	mod("Damage", "MORE", nil, ModFlag.Attack),
+},
+-- Swift Affliction I/II: damaging ailments are Bleeding, Poison and Ignite
+["support_swift_affliction_damaging_ailment_effect_+%_final"] = {
+	mod("AilmentMagnitude", "MORE", nil, 0, bit.bor(KeywordFlag.Bleed, KeywordFlag.Poison, KeywordFlag.Ignite)),
+},
+-- Searing Flame III
+["support_stronger_ignites_hit_damage_+%_final"] = {
+	mod("Damage", "MORE", nil, ModFlag.Hit),
+},
+["support_stronger_ignites_ignite_effect_+%_final"] = {
+	mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite),
+},
+-- Retaliate I/II (config "Do you have Heavy Stun buildup?")
+["support_max_attack_damage_+%_final_if_current_poise_is_nonzero"] = {
+	mod("Damage", "MORE", nil, ModFlag.Attack, 0, { type = "Condition", var = "HaveStunBuildup" }),
+},
+-- Cadence (config "# of Cadence stacks"; the skill locks for 10 s after 6 uses within 4 s)
+["support_measured_speed_attack_speed_+%_final_per_stack"] = {
+	mod("Speed", "MORE", nil, ModFlag.Attack, 0, { type = "Multiplier", var = "CadenceStack", limit = 6 }),
+},
+-- Sitting Duck / Pin II
+["pinned_enemies_have_physical_damage_taken_+%"] = {
+	mod("PhysicalDamageTaken", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Sitting Duck" }, { type = "Condition", var = "Pinned" }),
+},
+["pinned_enemies_have_enemy_critical_strike_chance_+%_against_self"] = {
+	mod("CritChance", "INC", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Pinned" }),
+},
+-- Uruk's Smelting: permanent, up to 20%; counted while the enemy is Fully Armour Broken
+["support_demolisher_physical_damage_taken_+%_on_fully_armour_breaking_up_to_20%"] = {
+	mod("PhysicalDamageTaken", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Uruk's Smelting" }, { type = "Condition", var = "ArmourFullyBroken" }),
+},
+-- Overpowering Fury (config "Have you Heavy Stunned an enemy Recently?"; buff lasts 5 s)
+["support_fury_buff_grant_%_added_physical_damage"] = {
+	mod("DamageGainAsPhysical", "BASE", nil, 0, 0, { type = "Condition", var = "HeavyStunnedEnemyRecently" }),
+},
+-- Practical Magic I/II (same config)
+["support_stunning_magic_grant_spell_damage_+%_final_buff_on_heavy_stunning"] = {
+	mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "Condition", var = "HeavyStunnedEnemyRecently" }),
+},
+-- Ahuana's Aid: the damage penalty; its Ancestral Boost gives Strikes extra targets, no single-target damage (CalcSetup)
+["support_ancestral_call_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+-- Meginord's Pride (its Glory requirement is not modelled)
+["support_meginord_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+-- Uhtred's Rite: used a Life Flask in the past 8 s, approximated by "Life Flask active"
+["support_uhtreds_chalice_damage_+%_final_if_used_life_flask_in_past_8_seconds"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "UsingLifeFlask" }),
+},
+-- Multitrap, Chain Reaction (trap damage), Long Fuse I/II / Planned Fuse (detonation = the grenade's damage)
+["support_clustertrap_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+["support_chain_reaction_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+["support_long_fuse_detonation_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+-- Innervate
+["support_innervate_chance_to_shock_+%_final"] = {
+	mod("EnemyShockChance", "MORE", nil),
+},
+-- Herald of Blood (spirit): buff
+["herald_of_blood_bleeding_effect_granted_+%"] = {
+	mod("AilmentMagnitude", "INC", nil, 0, KeywordFlag.Bleed, { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Blood" }),
+},
+-- Jagged Edge (spirit): shards from extracting Impales (config "# of Jagged Edge shards")
+["skill_buff_grants_jagged_edge_melee_attack_minimum_added_physical_damage"] = {
+	mod("PhysicalMin", "BASE", nil, ModFlag.Melee, 0, { type = "Multiplier", var = "JaggedEdgeShard" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Jagged Edge" }),
+},
+["skill_buff_grants_jagged_edge_melee_attack_maximum_added_physical_damage"] = {
+	mod("PhysicalMax", "BASE", nil, ModFlag.Melee, 0, { type = "Multiplier", var = "JaggedEdgeShard" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Jagged Edge" }),
+},
+-- Dread Banner (spirit): planted banner's aura
+["base_skill_buff_additional_maximum_all_elemental_resistances_%_to_apply"] = {
+	mod("ElementalResistMax", "BASE", nil, 0, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura" }),
+},
+-- Charge Regulation (spirit)
+["charge_mastery_crit_chance_+%_with_power_charges"] = {
+	mod("CritChance", "INC", nil, 0, 0, { type = "MultiplierThreshold", var = "PowerCharge", threshold = 1 }, { type = "GlobalEffect", effectType = "Buff" }),
+},
+-- Leylines (spirit; config "Are you standing on a Leyline?")
+["skill_leylines_damage_+%_final"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "OnLeyline" }, { type = "GlobalEffect", effectType = "Buff" }),
+},
+-- Overwhelming Presence (spirit): enemies in your Presence
+["skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%_final"] = {
+	mod("EnemyAilmentThreshold", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "AuraDebuff" }),
+},
+["skill_overwhelming_pressure_aura_enemy_stun_threshold_+%_final"] = {
+	mod("EnemyStunThreshold", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "AuraDebuff" }),
+},
+-- ==== end of 1.0 workshop block ====
 -- Open Wound I/II (1.0): targets take increased physical damage while Bleeding from the supported skill
 -- shortcut: any Bleeding counts, not only the supported skill's; upgrade if PoB tracks bleed sources
 ["support_physical_damage_taken_while_bleeding_+%"] = {

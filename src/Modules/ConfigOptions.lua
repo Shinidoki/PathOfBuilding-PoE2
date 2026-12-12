@@ -1067,6 +1067,21 @@ Huge sets the radius to 11.
 	{ var = "multiplierBuriedBladesInPresence", type = "count", label = "# of Buried Blades in your Presence:", ifMult = "BuriedBladesInPresence", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:BuriedBladesInPresence", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "conditionHaveStunBuildup", type = "check", label = "Do you have Heavy Stun buildup?", ifCond = "HaveStunBuildup", tooltip = "Retaliate I/II: more attack damage while your Heavy Stun bar is not empty.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:HaveStunBuildup", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "multiplierCadenceStack", type = "count", label = "# of Cadence stacks:", ifMult = "CadenceStack", tooltip = "Cadence: more attack speed per use Recently, up to 6; the skill is locked for 10 s once it reaches the maximum.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:CadenceStack", "BASE", val, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionHeavyStunnedEnemyRecently", type = "check", label = "Have you Heavy Stunned an enemy Recently?", ifCond = "HeavyStunnedEnemyRecently", tooltip = "Overpowering Fury, Practical Magic: buffs gained on Heavy Stunning an enemy with the supported skill.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:HeavyStunnedEnemyRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "multiplierJaggedEdgeShard", type = "count", label = "# of Jagged Edge shards:", ifMult = "JaggedEdgeShard", tooltip = "Jagged Edge: shards from extracting Impales, each adds physical damage to melee attacks.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:JaggedEdgeShard", "BASE", val, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionOnLeyline", type = "check", label = "Are you standing on a Leyline?", ifCond = "OnLeyline", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:OnLeyline", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "conditionOverchannelled", type = "check", label = "Channelled long enough for Overchannel?", ifCond = "Overchannelled", tooltip = "Overchannel: the supported skill was channelled for 1.5 s.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Overchannelled", "FLAG", true, "Config")
 	end },
