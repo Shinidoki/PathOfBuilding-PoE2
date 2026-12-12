@@ -16,7 +16,8 @@ Last updated: 2026-12-12.
   item bases, uniques, tree) but most new skills unwired (empty `baseFlags`, unmapped stats).
 - Work branch: **`workshop/knight-1.0`**. Never push without asking the owner.
 - Commits: `61adcb1` Worldcutter, Bloodied Blade, main-hand attack time; `b33170d` sword skill flags,
-  Brutality, tooltip calibration; `9bd1820` tooltip.lua; `3214048` Bloodied Blade Explosion melee.
+  Brutality, tooltip calibration; `9bd1820` tooltip.lua; `3214048` Bloodied Blade Explosion melee;
+  `7153fe3` Buried Blade, Combo Finisher, Galvanising Blades, Overchannel.
 
 ## How to
 
@@ -29,7 +30,7 @@ Last updated: 2026-12-12.
 - **Compare with in-game tooltips:** from `src`,
   `<PoB's LuaJIT> ../workshop/tooltip.lua <build.xml> <group> ...`
   prints per-hit ranges by damage type, average hit, speed, crit, accuracy and the MORE/INC damage mods
-  for every stat set of the given socket groups. It switches off enemy mitigation and the config ticks
+  for every stat set of the given socket groups; `5.2` reads group 5's second skill (Earthrend's Buried Blade). It switches off enemy mitigation and the config ticks
   poe.ninja's import sets (banner planted, crit/hit recently, enemy bleeding/chilled/ignited).
 - **Get the test character:** run the fork's PoB (`runtime\Path{space}of{space}Building-PoE2.exe`,
   dev mode: settings, OAuth token and builds stay in `src`, all git-ignored), Import/Export Build →
@@ -49,11 +50,15 @@ Last updated: 2026-12-12.
 | Bloodied Blade Explosion | flags incl. melee; speed −37% | exact |
 | Charged Slash Base / Readied Spin / Projectiles | flags; Spin +19% more (calibrated) | exact (gem level 10) |
 | Sand Scour Strike / Sand Disks | flags incl. melee for disks; speed −23% (calibrated) | exact (gem level 5) |
-| Earthrend (Fissures, Earthrend) | flags only | no |
+| Earthrend (Fissures, Earthrend) | flags only | Fissures exact (gem level 10); the "Earthrend" set has no in-game tab |
+| Buried Blade (Eruption, Charged Blades; Earthrend's 2nd skill) | flags; eruption melee + area, zap attack only (`attack_is_not_melee_override`) | exact (gem level 10) |
+| Bloodied Blade bleeding (Explosion) | upstream 1.0 bleed: 30% of the hit per second, 8 s on monsters | exact range 105.9–197.4 |
 | Engage (Engage, Explosion), Skewer | flags only | no (Squire skills) |
 | Brutality I/II | gain 25% / 30% of damage as physical, 50% less elemental (`SkillStatMap.lua`) | II exact via Bloodied Blade |
 | Concentrated Area, Lightning Attunement, Elemental Penetration | already mapped upstream | via Bloodied Blade / Charged Slash |
-| Combo Finisher I/II, Overchannel, Galvanising Blades I/II | **unmapped** | – |
+| Combo Finisher I/II | 40% / 50% more, always (the skill waits for Combo) | no |
+| Galvanising Blades I/II | 3% / 4% more melee weapon damage per blade, config "# of Buried Blades in your Presence", up to 5; buff on you and minions | no |
+| Overchannel | 15% more damage (+ area stat) behind config tick "Channelled long enough for Overchannel?"; empowering the next skill not modelled | no |
 | Summon Squire (`SquireCompanionPlayer`) | gem stats only, **no minion entry** | – |
 
 ## Calibrations (cause unknown, one data point each)
@@ -84,16 +89,21 @@ additive increase, the multiplier will drift.
 - The Squire panel's Engage tooltip shows the player's accuracy (704) and Armour Break 15 (from the
   player's sword): it may be computed with the player's weapon. Don't calibrate the Squire on it until
   that is clear.
+- Bleeding changed in 1.0 (patch notes l.1050–1052): 30% of the hit's physical damage per second (was 15%),
+  8 s on monsters (players and minions keep 5 s). Upstream `dev` has both (`BleedingHitDamagePercentPerMinute`
+  1800, `BaseBleedingDuration` 8); PoB 0.25.0, the workshop's engine, still has 15% / 5 s.
+- Only the strongest bleed counts; PoB's bleed DPS (238.7 on the test character's Explosion) is above the tooltip's
+  average because it rolls toward the top of the range when hits overlap and includes crits. The tooltip's
+  range is per hit, no crit.
+- Galvanising Blades counts blades in presence, not within 2 m (`shortcut:` comment in `SkillStatMap.lua`).
+  The Squire would get the buff but not the blade count (the multiplier lives on the player).
 - Data files use CRLF; write them with `newline="\r\n"` (wire.py does).
 
 ## Open, in order
 
-1. Bloodied Blade's bleeding (tooltip 105.9–197.4 per second at gem level 9) and Earthrend's buried
-   blades / Charged Blade zaps against the fork.
-2. Map Combo Finisher I/II, Overchannel, Galvanising Blades (unmapped 1.0 stats above).
-3. Squire: port the workshop layer (`PoE2/tools/poe2-build-mcp/pob/pob_headless.lua`, `SQUIRE_DATA`,
+1. Squire: port the workshop layer (`PoE2/tools/poe2-build-mcp/pob/pob_headless.lua`, `SQUIRE_DATA`,
    minion from poe2db, item set "Squire", socket group "Squire") onto `SquireCompanionPlayer`, as fork
    code so the PoB window shows it too. Then Engage against its tooltip.
-4. Workshop side: 1.0 weapon bases in `builds/1.0/knight-squire/make_stages.py`, point the engine at
+2. Workshop side: 1.0 weapon bases in `builds/1.0/knight-squire/make_stages.py`, point the engine at
    the fork, rerun stages and guide, remove the shim's `SWORD_GEMS` / Squire layer once the fork covers them.
-5. When upstream PoB wires these skills: merge, compare with our numbers, drop our versions.
+3. When upstream PoB wires these skills: merge, compare with our numbers, drop our versions.
