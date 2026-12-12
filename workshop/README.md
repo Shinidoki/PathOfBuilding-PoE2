@@ -44,11 +44,10 @@ Last updated: 2026-12-12.
   Authorize with Path of Exile → realm PoE2 → character → import tree and items/skills → save. Build:
   `src\Builds\1.0\<character>.xml`. The raw API answer of the last download is
   `src\poe_api_response.json` (git-ignored). Don't use poe.ninja's code: it drops the 1.0 weapon and gems.
-- **The workshop runs on the fork** for the Knight build (2026-12-12): `PoE2/tools/fork-data` has
-  `pob/PathOfBuilding-PoE2` (a junction to this repo) and `corpus.sqlite`; `POE2_MCP_DATA` pointing there
-  selects it. The knight scripts set it themselves; the MCP server `poe2-build-fork` (in `.mcp.json`) has it.
-  The shim detects the fork and skips its own Squire layer and support patches. The plain `poe2-build`
-  server stays on PoB 0.25.0 for the 0.5 builds. Uncommitted fork changes are live for the workshop at once.
+- **The workshop runs on the fork** for every build (2026-12-12, until an official PoB release covers
+  1.0): its build server reads this repo through a data folder that links to it. The shim detects the
+  fork and skips its own Squire layer and support patches. Uncommitted fork changes are live for the
+  workshop at once.
 
 ## State per skill (Knight build)
 
