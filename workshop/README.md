@@ -54,7 +54,7 @@ Last updated: 2026-12-12.
   Authorize with Path of Exile → realm PoE2 → character → import tree and items/skills → save. Build:
   `src\Builds\1.0\<character>.xml`. The raw API answer of the last download is
   `src\poe_api_response.json` (git-ignored); a failed request's status, headers and body go to
-  `src\poe_api_error.txt` (git-ignored; `Classes/PoEAPI.lua`, 2026-12-12, uncommitted). Don't use poe.ninja's code: it drops the 1.0 weapon and gems.
+  `src\poe_api_error.txt` (git-ignored; `Classes/PoEAPI.lua`, `97aa14b`). Don't use poe.ninja's code: it drops the 1.0 weapon and gems.
 - **The workshop runs on the fork** for every build (2026-12-12, until an official PoB release covers
   1.0): its build server reads this repo through a data folder that links to it. The shim detects the
   fork and skips its own Squire layer and support patches. Uncommitted fork changes are live for the
@@ -80,7 +80,7 @@ Last updated: 2026-12-12.
 | Galvanising Blades I/II | 3% / 4% more melee weapon damage per blade, config "# of Buried Blades in your Presence", up to 5; buff on you and minions | no |
 | Overchannel | 15% more damage (+ area stat) behind config tick "Channelled long enough for Overchannel?"; empowering the next skill not modelled | no |
 | Seething Metal (Floating Sword Projectile, the gem's 2nd skill) | flags attack, projectile, area; shown per hit (`showAverage`): the rate is the blade supply (one Buried Blade in presence → one sword every 2 s, stored up to 6/7/8), fired by a Ready Stance skill (2026-12-12) | no: in-game tooltip at gem level 4 is 198–368 (184–343 phys + 14–25 fire), avg 297.15, 0.77 s, crit 5%; needs the current character imported |
-| **1.0 sword skills, first pass (2026-12-12)** — flags from skill types, per-set notes in `workshop/specs/`; no tooltip checked yet | | |
+| **1.0 sword skills, first pass (2026-12-12, `1296615`)** — flags from skill types, per-set notes in `workshop/specs/`; no tooltip checked yet | | |
 | Haemorrhage (Normal Strikes, Final Strike, Explosion) | attack, melee, area; Explosion per hit and only on a Bleeding enemy (−100% more without the enemy condition) | no. Rupture (200%/400% of the hit's physical damage as "Ruptured" bleeding) not modelled: meaning unknown |
 | Perforate (Strikes, Drill, Blood Waves, Sand Disks) | attack, melee, area; Drill: +100% more area with a two-handed weapon; Drill, Blood Waves, Sand Disks per hit | no. Drill hit count per use unknown (a hit every 0.15 s over 3.2 m); hidden "150% more / 15% less attack speed" lines of the Final Strike not applied |
 | Rending Dash | attack, melee, area; cooldown from the data | no. Wind Blade activation, Blood Loss consumption, Frenzy Charges on kill not modelled |
