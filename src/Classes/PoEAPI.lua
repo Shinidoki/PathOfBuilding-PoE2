@@ -163,6 +163,12 @@ function PoEAPIClass:DownloadWithRefresh(endpoint, callback)
 				self.retries = 0
 				if errMsg then
 					ConPrintf("Failed to download %s: %s", endpoint, errMsg)
+					-- keep the server's own answer to a failed request (headers and body), which errMsg drops
+					local file = response and io.open("poe_api_error.txt", "w")
+					if file then
+						file:write(endpoint, "\n", errMsg, "\n\n", response.header or "", "\n", response.body or "")
+						file:close()
+					end
 				elseif response and response.body then
 					-- create the file and log the name file
 					local file = io.open(filename, "w")
