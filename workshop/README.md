@@ -1,0 +1,99 @@
+# Workshop fork: development log
+
+A fork of PoB-PoE2, used by a private build workshop until an
+official PoB release computes the 1.0 skills we play. This file is about developing the fork: what is
+wired, what was calibrated, what we found, what is open. Build decisions and play-test results live in
+the workshop's build status; general workshop state in its own status file.
+
+Update this file whenever the fork changes or something is learned about it. Remove items once resolved.
+
+Last updated: 2026-12-12.
+
+## Where
+
+- Repo: origin github.com/Shinidoki/PathOfBuilding-PoE2.
+- Base: upstream `dev` at `63297b1` (2026-12-11), which has the full 1.0 data export (gems, supports,
+  item bases, uniques, tree) but most new skills unwired (empty `baseFlags`, unmapped stats).
+- Work branch: **`workshop/knight-1.0`**. Never push without asking the owner.
+- Commits: `61adcb1` Worldcutter, Bloodied Blade, main-hand attack time; `b33170d` sword skill flags,
+  Brutality, tooltip calibration; `9bd1820` tooltip.lua; `3214048` Bloodied Blade Explosion melee.
+
+## How to
+
+- **Wire a stat set:** write `workshop/specs/<set id>.json` (`flags`, `statMap`, `baseMods`, `note`),
+  then `python -I workshop/wire.py <file stem, e.g. act_str> <set id> workshop/specs/<set id>.json`
+  from the fork root. It writes both `src/Export/Skills/<stem>.txt` (source of truth for upstream
+  merges) and the generated `src/Data/Skills/<stem>.lua`, keeping CRLF. Set ids: `#set` lines in the
+  `.txt`. Generic stats go into `src/Data/SkillStatMap.lua` instead.
+- **Find unmapped stats:** `python -I workshop/unmapped.py . <skill id> ...`.
+- **Compare with in-game tooltips:** from `src`,
+  `<PoB's LuaJIT> ../workshop/tooltip.lua <build.xml> <group> ...`
+  prints per-hit ranges by damage type, average hit, speed, crit, accuracy and the MORE/INC damage mods
+  for every stat set of the given socket groups. It switches off enemy mitigation and the config ticks
+  poe.ninja's import sets (banner planted, crit/hit recently, enemy bleeding/chilled/ignited).
+- **Get the test character:** run the fork's PoB (`runtime\Path{space}of{space}Building-PoE2.exe`,
+  dev mode: settings, OAuth token and builds stay in `src`, all git-ignored), Import/Export Build →
+  Authorize with Path of Exile → realm PoE2 → character → import tree and items/skills → save. Build:
+  `src\Builds\1.0\<character>.xml`. The raw API answer of the last download is
+  `src\poe_api_response.json` (git-ignored). Don't use poe.ninja's code: it drops the 1.0 weapon and gems.
+- **Run the workshop MCP engine on the fork:** set `POE2_MCP_DATA` to a folder whose
+  `pob/PathOfBuilding-PoE2` is a junction to this repo (scripts must pass the env to the server; they
+  only pass `.mcp.json`'s by default). Not yet the default engine.
+
+## State per skill (Knight build)
+
+| Skill / support | Wired | Checked against game |
+|---|---|---|
+| Worldcutter (Strike, Blood, Sand) | flags; 150% more per Stage after the first, config "# of Stages on release" (`worldcutterStages`, default 3); own 2.67 s attack time | no (gem tier 11, test character not there yet) |
+| Bloodied Blade Strikes | flags; calibrated speed −37% | exact (gem level 9) |
+| Bloodied Blade Explosion | flags incl. melee; speed −37% | exact |
+| Charged Slash Base / Readied Spin / Projectiles | flags; Spin +19% more (calibrated) | exact (gem level 10) |
+| Sand Scour Strike / Sand Disks | flags incl. melee for disks; speed −23% (calibrated) | exact (gem level 5) |
+| Earthrend (Fissures, Earthrend) | flags only | no |
+| Engage (Engage, Explosion), Skewer | flags only | no (Squire skills) |
+| Brutality I/II | gain 25% / 30% of damage as physical, 50% less elemental (`SkillStatMap.lua`) | II exact via Bloodied Blade |
+| Concentrated Area, Lightning Attunement, Elemental Penetration | already mapped upstream | via Bloodied Blade / Charged Slash |
+| Combo Finisher I/II, Overchannel, Galvanising Blades I/II | **unmapped** | – |
+| Summon Squire (`SquireCompanionPlayer`) | gem stats only, **no minion entry** | – |
+
+## Calibrations (cause unknown, one data point each)
+
+From in-game tooltips 2026-12-12 (character L28, Ritual Sword 1.20 APS, 13% increased attack speed;
+targets in the workshop's tooltip notes). Recheck with a
+second data point (other level, weapon or attack speed): if a calibration is really a fixed time or an
+additive increase, the multiplier will drift.
+- Bloodied Blade: 1.30 s per use in game, data gives 0.82 s → `Speed MORE -37`. Both sets.
+- Sand Scour: 0.96 s in game, data 0.74 s → `Speed MORE -23`. Both sets. Both are "Channelled…"
+  skills with `active_skill_override_turn_duration_ms 120`; poe2db shows no speed stat for either.
+- Charged Slash Readied Spin: 19% above Base in game, both 124% of base in data → `Damage MORE 19`.
+- Bloodied Blade: **one hit per use.** The tooltip's DPS is average hit × attacks per second, and the
+  data's only extra hit is "additional main hand Hit while Dual Wielding". (`61adcb1` had 2 hits.)
+
+## Findings
+
+- PoB's per-hit ranges (`MainHand.PhysicalMin` etc.) include enemy armour; in-game tooltips don't.
+  Compare with enemy armour 0 and no boss. Armour also makes one big hit lose less than two small ones.
+- PoB applied a skill's own `attackTime` only to the off hand; the main hand now uses it too
+  (`CalcOffence.lua`). Changes every main-hand skill with its own attack time (Supercharged Slam,
+  Perfect Draw, sword Parry): not checked.
+- Config `count` placeholders (`defaultPlaceholderState`) are applied as values when the box is empty.
+- 1.0 removed the 0.5 two-handed sword names (Ancient Greatblade, Keen/Iron Greatsword, Blessed
+  Claymore); armour bases from our stages still exist. Rippled Longsword and Bastard Sword are in.
+- The PoE API character answer has no Squire equipment (only the Summon Squire gem with Engage and
+  Intimidate). Squire gear is entered by hand.
+- The Squire panel's Engage tooltip shows the player's accuracy (704) and Armour Break 15 (from the
+  player's sword): it may be computed with the player's weapon. Don't calibrate the Squire on it until
+  that is clear.
+- Data files use CRLF; write them with `newline="\r\n"` (wire.py does).
+
+## Open, in order
+
+1. Bloodied Blade's bleeding (tooltip 105.9–197.4 per second at gem level 9) and Earthrend's buried
+   blades / Charged Blade zaps against the fork.
+2. Map Combo Finisher I/II, Overchannel, Galvanising Blades (unmapped 1.0 stats above).
+3. Squire: port the workshop layer (`PoE2/tools/poe2-build-mcp/pob/pob_headless.lua`, `SQUIRE_DATA`,
+   minion from poe2db, item set "Squire", socket group "Squire") onto `SquireCompanionPlayer`, as fork
+   code so the PoB window shows it too. Then Engage against its tooltip.
+4. Workshop side: 1.0 weapon bases in `builds/1.0/knight-squire/make_stages.py`, point the engine at
+   the fork, rerun stages and guide, remove the shim's `SWORD_GEMS` / Squire layer once the fork covers them.
+5. When upstream PoB wires these skills: merge, compare with our numbers, drop our versions.
