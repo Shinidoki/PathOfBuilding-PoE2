@@ -1,0 +1,8 @@
+{
+ "flags": [
+  "attack",
+  "projectile",
+  "area"
+ ],
+ "note": "15 swords; needs 40 Glory from Heavy Stuns. Per sword hit (showAverage upstream)."
+}

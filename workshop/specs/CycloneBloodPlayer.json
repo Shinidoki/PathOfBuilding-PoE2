@@ -1,0 +1,11 @@
+{
+ "flags": [
+  "attack",
+  "melee",
+  "area"
+ ],
+ "baseMods": [
+  "skill(\"showAverage\", true)"
+ ],
+ "note": "Blood waves for the first seconds from Blood Stance. Per hit."
+}

@@ -1,0 +1,8 @@
+{
+ "flags": [
+  "attack",
+  "melee",
+  "area"
+ ],
+ "note": "Impaling Blade I: giant sword on a Strike hit, 5 s cooldown (rate from the cooldown)."
+}

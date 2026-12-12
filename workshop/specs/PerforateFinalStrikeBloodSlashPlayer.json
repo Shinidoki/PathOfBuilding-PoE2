@@ -1,0 +1,11 @@
+{
+ "flags": [
+  "attack",
+  "melee",
+  "area"
+ ],
+ "baseMods": [
+  "skill(\"showAverage\", true)"
+ ],
+ "note": "Blood Nova (5 waves) on the drill's first hit, only from Ready Stance while in Blood Stance. Per hit; how many waves hit one target is unknown."
+}

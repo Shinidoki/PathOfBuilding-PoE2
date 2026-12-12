@@ -1,0 +1,16 @@
+{
+ "flags": [
+  "attack",
+  "melee",
+  "area"
+ ],
+ "baseMods": [
+  "skill(\"showAverage\", true)"
+ ],
+ "statMap": {
+  "perforate_area_of_effect_+%_final_with_two_handed_weapon": [
+   "mod(\"AreaOfEffect\", \"MORE\", nil, 0, 0, { type = \"Condition\", var = \"UsingTwoHandedWeapon\" })"
+  ]
+ },
+ "note": "Drill: a hit every 0.15 s, 400% more bleeding magnitude (mapped upstream). Number of drill hits per use is not in the data: shown per hit."
+}

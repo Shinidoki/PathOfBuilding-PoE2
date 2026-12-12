@@ -1308,10 +1308,10 @@ statMap = {
 
 #skill TriggeredBladePillarOnHitPlayer
 #set TriggeredBladePillarOnHitPlayer
-#flags
+#flags attack melee area
 #mods
 #set TriggeredBladePillarZapPlayer
-#flags
+#flags attack
 #mods
 #skillEnd
 
@@ -1426,7 +1426,7 @@ statMap = {
 
 #skill TriggeredImpalingBladePlayer
 #set TriggeredImpalingBladePlayer
-#flags
+#flags attack melee area
 #mods
 #skillEnd
 
@@ -1437,7 +1437,7 @@ statMap = {
 
 #skill TriggeredImpalingBladePlayerTwo
 #set TriggeredImpalingBladePlayerTwo
-#flags
+#flags attack melee area
 #mods
 #skillEnd
 
@@ -1448,7 +1448,7 @@ statMap = {
 
 #skill TriggeredImpalingBladePlayerThree
 #set TriggeredImpalingBladePlayerThree
-#flags
+#flags attack melee area
 #mods
 #skillEnd
 

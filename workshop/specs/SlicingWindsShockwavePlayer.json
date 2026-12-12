@@ -1,0 +1,10 @@
+{
+ "flags": [
+  "attack",
+  "area"
+ ],
+ "baseMods": [
+  "skill(\"showAverage\", true)"
+ ],
+ "note": "Wind wave added to sword attacks while the buff lasts (attack_is_not_melee_override). Per hit; the buff's added physical damage is not mapped."
+}

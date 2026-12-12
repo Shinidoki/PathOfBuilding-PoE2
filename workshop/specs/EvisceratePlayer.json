@@ -1,0 +1,11 @@
+{
+ "flags": [
+  "attack",
+  "melee",
+  "area"
+ ],
+ "baseMods": [
+  "skill(\"showAverage\", true)"
+ ],
+ "note": "Per strike. 3 flickers per Frenzy Charge consumed (+kills), 5% more per flicker, 480% more attack speed while flickering: not modelled; total per use = hits x flickers."
+}

@@ -5,7 +5,8 @@ so we write the same change into both: the .txt keeps the source of truth for up
 .lua is what PoB runs. Usage (from the fork root):
   python -I workshop/wire.py <file stem, e.g. act_str> <set id, e.g. WorldcutterPlayer> <spec.json>
 spec.json: {"flags": ["attack", "melee"], "baseMods": ["skill(\"dpsMultiplier\", 2)"],
-            "statMap": {"stat_id": ["mod(...)", ...]}}
+            "statMap": {"stat_id": ["mod(...)", ...]}, "skill": "<skill id>"}
+"skill" (optional) picks the skill when several skills share the set id (Buried Blade's zap set).
 Re-running with the same spec is a no-op; a different spec replaces the earlier one.
 """
 
@@ -32,9 +33,11 @@ def patch_txt(stem: str, set_id: str, spec: dict) -> None:
     p = SRC / "Export" / "Skills" / f"{stem}.txt"
     t = p.read_text(encoding="utf-8")
     # everything between "#set <id>" and its "#mods" line is ours to replace
+    start = t.index(f"#skill {spec['skill']}\n") if spec.get("skill") else 0
     pat = re.compile(r"(#set %s\n)(.*?)(#mods\n)" % re.escape(set_id), re.S)
-    t, n = pat.subn(lambda m: m.group(1) + txt_block(spec) + m.group(3), t, count=1)
+    tail, n = pat.subn(lambda m: m.group(1) + txt_block(spec) + m.group(3), t[start:], count=1)
     assert n == 1, f"#set {set_id} not found in {p}"
+    t = t[:start] + tail
     p.write_text(t, encoding="utf-8", newline="\r\n")
 
 
@@ -51,10 +54,10 @@ def lua_fields(spec: dict) -> str:
     return out
 
 
-def set_index(t: str, set_id: str, stem: str) -> tuple[str, int]:
+def set_index(t: str, set_id: str, stem: str, skill: str | None = None) -> tuple[str, int]:
     """The skill a #set belongs to in the .txt, and its 1-based index there."""
     txt = (SRC / "Export" / "Skills" / f"{stem}.txt").read_text(encoding="utf-8")
-    pos = txt.index(f"#set {set_id}\n")
+    pos = txt.index(f"#set {set_id}\n", txt.index(f"#skill {skill}\n") if skill else 0)
     skill = re.findall(r"#skill (\S+)", txt[:pos])[-1]
     start = txt.rindex(f"#skill {skill}", 0, pos)
     return skill, txt[start:pos].count("#set ") + 1
@@ -63,7 +66,7 @@ def set_index(t: str, set_id: str, stem: str) -> tuple[str, int]:
 def patch_lua(stem: str, set_id: str, spec: dict) -> None:
     p = SRC / "Data" / "Skills" / f"{stem}.lua"
     t = p.read_text(encoding="utf-8")
-    skill, idx = set_index(t, set_id, stem)
+    skill, idx = set_index(t, set_id, stem, spec.get("skill"))
     i = t.index(f'skills["{skill}"] = {{')
     j = t.find("\nskills[", i + 10)
     j = len(t) if j < 0 else j

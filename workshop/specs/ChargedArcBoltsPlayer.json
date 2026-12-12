@@ -1,0 +1,10 @@
+{
+ "flags": [
+  "attack",
+  "projectile"
+ ],
+ "baseMods": [
+  "skill(\"showAverage\", true)"
+ ],
+ "note": "Shock and Awe's Charged Bolts, triggered on melee hit while the buff lasts (0.1 s cooldown, 3 uses). Per bolt. The buff's added lightning is not mapped."
+}

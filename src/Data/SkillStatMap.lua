@@ -1280,6 +1280,11 @@ return function(mod, flag, skill)
 ["base_skill_buff_banner_attack_speed_+%_to_apply"] = {
 	mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura" }),
 },
+-- Open Wound I/II (1.0): targets take increased physical damage while Bleeding from the supported skill
+-- shortcut: any Bleeding counts, not only the supported skill's; upgrade if PoB tracks bleed sources
+["support_physical_damage_taken_while_bleeding_+%"] = {
+	mod("PhysicalDamageTaken", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Open Wound" }, { type = "Condition", var = "Bleeding" }),
+},
 -- Overchannel (1.0): more damage after channelling 1.5 s (config); empowering the next non-channelled skill is not modelled
 ["support_overflowing_channel_damage_+%_final"] = {
 	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "Overchannelled" }),

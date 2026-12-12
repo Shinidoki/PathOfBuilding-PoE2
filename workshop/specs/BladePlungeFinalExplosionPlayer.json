@@ -1,0 +1,13 @@
+{
+ "flags": [
+  "attack",
+  "melee",
+  "area"
+ ],
+ "statMap": {
+  "plunging_blade_damage_+%_final_at_max_charge": [
+   "mod(\"Damage\", \"MORE\", nil, 0, 0, { type = \"Condition\", var = \"BladePlungePrimed\" })"
+  ]
+ },
+ "note": "Explosion of each Buried Blade after the channel; 150% more when primed (config 'Blade Plunge: blades primed?'). Primed-blade lightning conversion (60%) not mapped."
+}

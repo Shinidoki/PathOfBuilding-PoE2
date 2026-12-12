@@ -1,0 +1,11 @@
+{
+ "flags": [
+  "attack",
+  "melee",
+  "area"
+ ],
+ "baseMods": [
+  "skill(\"showAverage\", true)"
+ ],
+ "note": "Sand disks for the first seconds from Sand Stance. Per hit."
+}

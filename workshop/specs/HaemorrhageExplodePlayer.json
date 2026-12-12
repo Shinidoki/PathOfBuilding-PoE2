@@ -1,0 +1,12 @@
+{
+ "flags": [
+  "attack",
+  "melee",
+  "area"
+ ],
+ "baseMods": [
+  "mod(\"Damage\", \"MORE\", -100, 0, 0, { type = \"ActorCondition\", actor = \"enemy\", var = \"Bleeding\", neg = true })",
+  "skill(\"showAverage\", true)"
+ ],
+ "note": "Explosion of gore: only on a Bleeding target (config 'Is the enemy Bleeding?'; another skill must bleed it, Haemorrhage cannot). Melee assumed like Bloodied Blade's Explosion. Per hit."
+}

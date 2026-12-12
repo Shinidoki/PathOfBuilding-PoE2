@@ -34,7 +34,8 @@ Last updated: 2026-12-12.
   then `python -I workshop/wire.py <file stem, e.g. act_str> <set id> workshop/specs/<set id>.json`
   from the fork root. It writes both `src/Export/Skills/<stem>.txt` (source of truth for upstream
   merges) and the generated `src/Data/Skills/<stem>.lua`, keeping CRLF. Set ids: `#set` lines in the
-  `.txt`. Generic stats go into `src/Data/SkillStatMap.lua` instead.
+  `.txt`. When several skills share a set id (Buried Blade's zap set), add `"skill": "<skill id>"` to the
+  spec and give the spec file its own name (`TriggeredBladePillarZapPlayer_RainOfSteel.json`). Generic stats go into `src/Data/SkillStatMap.lua` instead.
 - **Find unmapped stats:** `python -I workshop/unmapped.py . <skill id> ...`.
 - **Compare with in-game tooltips:** from `src`,
   `<PoB's LuaJIT> ../workshop/tooltip.lua <build.xml> <group> ...`
@@ -52,7 +53,8 @@ Last updated: 2026-12-12.
   dev mode: settings, OAuth token and builds stay in `src`, all git-ignored), Import/Export Build →
   Authorize with Path of Exile → realm PoE2 → character → import tree and items/skills → save. Build:
   `src\Builds\1.0\<character>.xml`. The raw API answer of the last download is
-  `src\poe_api_response.json` (git-ignored). Don't use poe.ninja's code: it drops the 1.0 weapon and gems.
+  `src\poe_api_response.json` (git-ignored); a failed request's status, headers and body go to
+  `src\poe_api_error.txt` (git-ignored; `Classes/PoEAPI.lua`, 2026-12-12, uncommitted). Don't use poe.ninja's code: it drops the 1.0 weapon and gems.
 - **The workshop runs on the fork** for every build (2026-12-12, until an official PoB release covers
   1.0): its build server reads this repo through a data folder that links to it. The shim detects the
   fork and skips its own Squire layer and support patches. Uncommitted fork changes are live for the
@@ -77,6 +79,24 @@ Last updated: 2026-12-12.
 | Combo Finisher I/II | 40% / 50% more, always (the skill waits for Combo) | no |
 | Galvanising Blades I/II | 3% / 4% more melee weapon damage per blade, config "# of Buried Blades in your Presence", up to 5; buff on you and minions | no |
 | Overchannel | 15% more damage (+ area stat) behind config tick "Channelled long enough for Overchannel?"; empowering the next skill not modelled | no |
+| Seething Metal (Floating Sword Projectile, the gem's 2nd skill) | flags attack, projectile, area; shown per hit (`showAverage`): the rate is the blade supply (one Buried Blade in presence → one sword every 2 s, stored up to 6/7/8), fired by a Ready Stance skill (2026-12-12) | no: in-game tooltip at gem level 4 is 198–368 (184–343 phys + 14–25 fire), avg 297.15, 0.77 s, crit 5%; needs the current character imported |
+| **1.0 sword skills, first pass (2026-12-12)** — flags from skill types, per-set notes in `workshop/specs/`; no tooltip checked yet | | |
+| Haemorrhage (Normal Strikes, Final Strike, Explosion) | attack, melee, area; Explosion per hit and only on a Bleeding enemy (−100% more without the enemy condition) | no. Rupture (200%/400% of the hit's physical damage as "Ruptured" bleeding) not modelled: meaning unknown |
+| Perforate (Strikes, Drill, Blood Waves, Sand Disks) | attack, melee, area; Drill: +100% more area with a two-handed weapon; Drill, Blood Waves, Sand Disks per hit | no. Drill hit count per use unknown (a hit every 0.15 s over 3.2 m); hidden "150% more / 15% less attack speed" lines of the Final Strike not applied |
+| Rending Dash | attack, melee, area; cooldown from the data | no. Wind Blade activation, Blood Loss consumption, Frenzy Charges on kill not modelled |
+| Echoing Strikes | config "# of afterimages hitting the target" (`echoingStrikesAfterimages`): Strike skills deal 100% more per afterimage. Burst for the next Strike only | no. Data: 1 afterimage + 1 per Frenzy Charge consumed, afterimage damage +0% final (poe2db agrees on the count). Whether they hit the same target is unknown |
+| Blade Plunge (Plunge, Explosion, Lightning Bolts, Blood Ground, Sand Disks) | attack, melee, area (Bolts: attack, area; Blood Ground: skill DoT); Explosion 150% more behind config "Buried Blades primed?" (`conditionBladePlungePrimed`) | no. Its Buried Blades reuse Earthrend's wired `TriggeredBladePillarPlayer` |
+| Cyclone (Cyclone, Sand-Enhanced, Blood-Enhanced) | attack, melee, area; stance sets per hit | no |
+| Slicing Winds (Wind Wave) | attack, area (not melee), per hit | no. Buff's added physical damage not mapped (level values 1–4 look too small: unclear scaling) |
+| Blade Conduit | attack, area (no Melee skill type) | no |
+| Eviscerate | attack, melee, area, per strike | no. Flickers (3 per Frenzy Charge, 5% more each, 480% more attack speed) not modelled |
+| Rain of Steel (+ its Buried Blades, `TriggeredBladePillarPlayerHighLimit`) | swords: attack, projectile, area; blades as Earthrend's | no. Glory (40, from Heavy Stuns) not modelled |
+| Sandblast (Sand Disk) | attack, melee, area; a hit every 0.15 s (`hitTimeOverride`), so its DPS is while the disk is up | no. Glory uptime (100 Glory, 1 per attack hit, half from uniques) not modelled |
+| Shock and Awe (Charged Bolts) | attack, projectile, per bolt | no. Buff's added lightning and the trigger rate (on melee hit, 0.1 s cooldown, 3 uses) not modelled |
+| Impaling Blade I/II/III (triggered sword) | attack, melee, area; 5 s cooldown from the data | no. Impale (II/III) not modelled |
+| Blade Eruption (its Buried Blade) | as Earthrend's eruption and zap | no. Trigger rate (5% per hit, at most every 0.15 s) not modelled |
+| Open Wound I/II | `support_physical_damage_taken_while_bleeding_+%` → enemy debuff, 15% increased physical damage taken while Bleeding (`SkillStatMap.lua`; any Bleeding counts) | no |
+| Not wired: Gladiator's Prowess (dual wield only), Blood Rage (no damage; Rage → Frenzy Charges, set charges in config), Arcane Parry, the item-granted sword skills (tier 0), supports Cleaving/Defensive Stance, Overpowering Fury, Compound Fracture, Bloodthirst, Wind Blades, Sharpened Blades, Frenzied Slicing, Quench, Vampirism, Subjugation | | |
 | War Banner (planted) | upstream maps 25% more attack damage and accuracy; the fork adds the aura's 25% increased attack speed (`base_skill_buff_banner_attack_speed_+%_to_apply`, `SkillStatMap.lua`, 2026-12-12) | no |
 | Summon Squire (`SquireCompanionPlayer`) | minion `SquireCompanion` (poe2db, workshop entry), own item set, all 10 slots; gems socketed with it become its skills (`minionSkillsFromSocketedGems`, CalcSetup → `createMinionSkills`) at gem level + your gear's gem levels; stats: +6 all attributes per level, +25/+50 per socketed gem, 80% less damage taken, +30% elemental res, level − 1, 20% more per skill used (config, 0 allowed); 20% life regen from the panel | defences, attributes, level exact; Engage 33–68 avg 54.54 exact (L27, gem 8, 0 skills used) |
 | Intimidate Shockwave | flags attack, melee, area (2026-12-12) | player side exact: 117–218 phys + 9–16 fire, avg 189.9, 0.74 s (the older 113–211 was a stale read). The **Squire panel shows the same player-side values** for the Squire's Intimidate (your crit, accuracy, Armour Break, your sword's fire), while the fork computes the Squire's shockwave with its own weapon (23–47). Open: does the Squire's Intimidate empower *your* attacks? |

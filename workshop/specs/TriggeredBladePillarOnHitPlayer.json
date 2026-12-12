@@ -1,0 +1,8 @@
+{
+ "flags": [
+  "attack",
+  "melee",
+  "area"
+ ],
+ "note": "Blade Eruption's Buried Blade: same as Earthrend's eruption. Trigger rate (5% per hit, at most every 0.15 s) not modelled."
+}

@@ -729,6 +729,14 @@ local configSettings = {
 	{ var = "multiplierWarcryPower", type = "count", label = "Warcry Power:", ifFlag = "UsesWarcryPower", tooltip = "Power determines how strong your Warcry buffs will be, and is based on the total strength of nearby enemies.\nPower is assumed to be 20 if your target is a Boss, but you can override it here if necessary.\n\tEach Normal enemy grants 1 Power\n\tEach Magic enemy grants 2 Power\n\tEach Rare enemy grants 10 Power\n\tEach Unique enemy grants 20 Power", apply = function(val, modList, enemyModList)
 		modList:NewMod("WarcryPower", "OVERRIDE", val, "Config")
 	end },
+	{ label = "Echoing Strikes:", ifSkill = "Echoing Strikes" },
+	{ var = "echoingStrikesAfterimages", type = "count", label = "# of afterimages hitting the target:", ifSkill = "Echoing Strikes", tooltip = "Burst, not sustained: Echoing Strikes empowers your next Strike (once per cooldown). It creates 1 afterimage plus 1 per Frenzy Charge consumed; each afterimage repeats the Strike with full damage (the 1.0 data gives them 0% less). Enter how many hit the target.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Damage", "MORE", 100 * val, "Config", { type = "SkillType", skillType = SkillType.Strike })
+	end },
+	{ label = "Blade Plunge:", ifSkill = "Blade Plunge" },
+	{ var = "conditionBladePlungePrimed", type = "check", label = "Buried Blades primed?", ifSkill = "Blade Plunge", tooltip = "Channelled for an additional attack time: the explosions deal 150% more damage.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:BladePlungePrimed", "FLAG", true, "Config")
+	end },
 	{ label = "Worldcutter:", ifSkill = "Worldcutter" },
 	{ var = "worldcutterStages", type = "count", label = "# of Stages on release:", ifSkill = "Worldcutter", defaultPlaceholderState = 3, tooltip = "Worldcutter deals 150% more damage per Stage after the first, up to 3 Stages.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:WorldcutterStageAfterFirst", "BASE", val - 1, "Config")

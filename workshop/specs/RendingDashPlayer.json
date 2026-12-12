@@ -1,0 +1,8 @@
+{
+ "flags": [
+  "attack",
+  "melee",
+  "area"
+ ],
+ "note": "Dash with a cooldown (rate from the cooldown). Wind Blade activation and Blood Loss consumption are not modelled; Frenzy Charges per kill feed Echoing Strikes / Blood Stance."
+}

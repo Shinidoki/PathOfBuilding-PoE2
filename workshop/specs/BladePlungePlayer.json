@@ -1,0 +1,8 @@
+{
+ "flags": [
+  "attack",
+  "melee",
+  "area"
+ ],
+ "note": "Plunge hit; shown per use (showAverage upstream stat)."
+}

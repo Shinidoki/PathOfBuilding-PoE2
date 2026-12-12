@@ -1,0 +1,7 @@
+{
+ "flags": [
+  "attack",
+  "area"
+ ],
+ "note": "Lightning nova, 6 s cooldown; no Melee skill type. Shocked Ground not modelled."
+}
