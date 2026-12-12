@@ -1,0 +1,2 @@
+{"flags": ["attack", "melee", "area"],
+ "note": "Intimidate's shockwave: skill types Melee and AttackInPlace, attack_is_melee_override, is_area_damage. Without melee the fork gave 87-163 phys against the game's 113-211 (the in-game skill-panel tooltip, gem level 8, the character's own weapon and tree)."}

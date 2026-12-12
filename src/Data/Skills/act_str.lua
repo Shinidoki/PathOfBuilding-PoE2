@@ -24442,6 +24442,7 @@ skills["EngagePlayer"] = {
 			statDescriptionScope = "engage",
 			baseFlags = {
 				attack = true,
+				melee = true,
 				area = true,
 			},
 			constantStats = {
@@ -25709,6 +25710,9 @@ skills["TriggeredIntimidateShockwavePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_intimidate_shockwave",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 14 },

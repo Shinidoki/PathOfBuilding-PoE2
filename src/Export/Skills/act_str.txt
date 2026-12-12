@@ -1437,7 +1437,7 @@ statMap = {
 #flags attack melee area
 #mods
 #set EngageShockwavePlayer
-#flags attack area
+#flags attack melee area
 #mods
 #skillEnd
 
@@ -1497,7 +1497,7 @@ statMap = {
 
 #skill TriggeredIntimidateShockwavePlayer
 #set TriggeredIntimidateShockwavePlayer
-#flags
+#flags attack melee area
 #mods
 #skillEnd
 

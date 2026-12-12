@@ -51,7 +51,11 @@ for _, ga in ipairs(groups) do
     local cfg = sk.weapon1Cfg or sk.skillCfg
     for _, mt in ipairs({"MORE", "INC"}) do
       for _, m in ipairs(sk.skillModList:Tabulate(mt, cfg, "Damage", "PhysicalDamage", "ElementalDamage", "LightningDamage", "FireDamage")) do
-        io.stdout:write(string.format("      %s %s %s  [%s]\n", mt, m.mod.name, tostring(m.value), tostring(m.mod.source)))
+        local id = tonumber(tostring(m.mod.source):match("^Tree:(%d+)$") or "")
+        local node = id and (build.spec.nodes[id] or build.spec.tree.nodes[id])
+        -- switchable (class) notables have no dn/sd on the node; the mod flags still say what it is
+        io.stdout:write(string.format("      %s %s %s  [%s%s] flags %s\n", mt, m.mod.name, tostring(m.value), tostring(m.mod.source),
+          node and (" " .. (node.dn or "") .. ": " .. table.concat(node.sd or {}, " / ")) or "", tostring(m.mod.flags)))
       end
     end
   end
