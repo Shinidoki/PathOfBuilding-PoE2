@@ -18,7 +18,7 @@ Last updated: 2026-12-12.
 - Commits: `61adcb1` Worldcutter, Bloodied Blade, main-hand attack time; `b33170d` sword skill flags,
   Brutality, tooltip calibration; `9bd1820` tooltip.lua; `3214048` Bloodied Blade Explosion melee;
   `7153fe3` Buried Blade, Combo Finisher, Galvanising Blades, Overchannel; `442952d` Summon Squire;
-  next commit: Engage Explosion and Intimidate Shockwave melee, tooltip.lua node names.
+  `e2669a1` Engage Explosion and Intimidate Shockwave melee, tooltip.lua node names.
 
 ## How to
 
