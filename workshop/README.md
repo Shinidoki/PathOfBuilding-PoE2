@@ -14,6 +14,8 @@ Last updated: 2026-12-12.
 - Repo: origin github.com/Shinidoki/PathOfBuilding-PoE2.
 - Base: upstream `dev` at `63297b1` (2026-12-11), which has the full 1.0 data export (gems, supports,
   item bases, uniques, tree) but most new skills unwired (empty `baseFlags`, unmapped stats).
+  Merged since: upstream `dev` `76a451c` (2026-12-12, merge `8ba8089`), no conflicts, numbers unchanged.
+- Remotes: `origin` is this fork; `upstream` is PathOfBuildingCommunity/PathOfBuilding-PoE2 (push disabled).
 - Work branch: **`workshop/knight-1.0`**. Never push without asking the owner.
 - The repo is a public fork: no personal names and no local paths in its files or commit messages.
 - Commits: `0a7eb3a` Worldcutter, Bloodied Blade, main-hand attack time; `d821fec` sword skill flags,
@@ -22,6 +24,11 @@ Last updated: 2026-12-12.
   `b12a76e` Engage Explosion and Intimidate Shockwave melee, tooltip.lua node names.
 
 ## How to
+
+- **Merge upstream:** `git fetch upstream`, then on the work branch `git merge upstream/dev`. Before and after,
+  run `tooltip.lua` on the test character's groups and `squire.lua` (below) and diff the output, and rebuild
+  the workshop's stages; every calibrated tooltip must stay the same. If upstream rewires a skill we wired,
+  keep whichever matches the in-game tooltips and regenerate `src/Data/Skills/*.lua` with `wire.py`.
 
 - **Wire a stat set:** write `workshop/specs/<set id>.json` (`flags`, `statMap`, `baseMods`, `note`),
   then `python -I workshop/wire.py <file stem, e.g. act_str> <set id> workshop/specs/<set id>.json`
