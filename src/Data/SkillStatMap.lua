@@ -1276,6 +1276,10 @@ return function(mod, flag, skill)
 ["support_buried_blade_fountain_melee_weapon_damage_+%_final"] = {
 	mod("Damage", "MORE", nil, ModFlag.Melee + ModFlag.WeaponMelee, 0, { type = "Multiplier", var = "BuriedBladesInPresence", limit = 5 }, { type = "GlobalEffect", effectType = "Buff", effectName = "Galvanising Blades", applyMinions = true }),
 },
+-- War Banner (1.0): the planted banner's aura also grants attack speed; the skill's own statMap has only damage and accuracy
+["base_skill_buff_banner_attack_speed_+%_to_apply"] = {
+	mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura" }),
+},
 -- Overchannel (1.0): more damage after channelling 1.5 s (config); empowering the next non-channelled skill is not modelled
 ["support_overflowing_channel_damage_+%_final"] = {
 	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "Overchannelled" }),
