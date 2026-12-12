@@ -743,6 +743,33 @@ minions["ManifestWeapon"] = {
 		-- melee_range_+_with_dagger [melee_range_+_with_dagger = -4]
 	},
 }
+minions["SquireCompanion"] = {
+	-- Workshop entry (2026-12-12): PoB's export has no Squire monster yet. Values from poe2db,
+	-- Metadata/Monsters/Companions/SquirePlayerSummoned; checked against the in-game Squire panel.
+	name = "Squire",
+	monsterTags = { "human", "humanoid", "medium_movement", },
+	life = 0.1,
+	fireResist = 0,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	damage = 0.45,
+	damageSpread = 0.2,
+	attackTime = 1,
+	attackRange = 6,
+	accuracy = 1,
+	critChance = 5,
+	monsterCategory = "Humanoid",
+	spawnLocation = {
+	},
+	skillList = {
+		-- none: Summon Squire's minionSkillsFromSocketedGems gives it the gems socketed with it
+	},
+	modList = {
+		-- in game 87.6/s at 399 life with 7.8/s from items = 20% (the in-game Squire panel, 2026-12-12); source stat unknown
+		mod("LifeRegenPercent", "BASE", 20, 0, 0),
+	},
+}
 
 minions["RavenousSwarm"] = {
 	name = "Ravenous Swarm",

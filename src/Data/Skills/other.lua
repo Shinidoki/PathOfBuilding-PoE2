@@ -36753,6 +36753,9 @@ skills["SquireCompanionPlayer"] = {
 	name = "Summon Squire",
 	baseTypeName = "Summon Squire",
 	icon = "Art/2DArt/SkillIcons/KnightSummonSquireSkill.dds",
+	minionList = {
+		"SquireCompanion",
+	},
 	color = 4,
 	description = "Summon a Reviving Companion to aid you in combat. Your Squire can be given equipment in the Skills Panel and will use socketed Skills.",
 	skillTypes = { [SkillType.Companion] = true, [SkillType.Minion] = true, [SkillType.CreatesMinion] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.CreatesCompanion] = true, [SkillType.AttackInPlace] = true, [SkillType.Meta] = true, },
@@ -36804,12 +36807,52 @@ skills["SquireCompanionPlayer"] = {
 		[39] = { levelRequirement = 90, },
 		[40] = { levelRequirement = 90, },
 	},
+			minionHasItemSet = true,
+			minionSkillsFromSocketedGems = true,
+			minionUses = {
+				["Weapon 1"] = true,
+				["Weapon 2"] = true,
+				["Helmet"] = true,
+				["Body Armour"] = true,
+				["Gloves"] = true,
+				["Boots"] = true,
+				["Amulet"] = true,
+				["Ring 1"] = true,
+				["Ring 2"] = true,
+				["Belt"] = true,
+			},
 	statSets = {
 		[1] = {
 			label = "Summon Squire",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "squire_companion",
+			statMap = {
+				["additional_all_attributes"] = {
+					mod("MinionModifier", "LIST", { mod = mod("Str", "BASE", nil) }),
+					mod("MinionModifier", "LIST", { mod = mod("Dex", "BASE", nil) }),
+					mod("MinionModifier", "LIST", { mod = mod("Int", "BASE", nil) }),
+				},
+				["mercenary_companion_attributes_per_socketed_gem_of_attribute"] = {
+					mod("MinionModifier", "LIST", { mod = mod("Str", "BASE", nil, 0, 0, { type = "Multiplier", var = "SocketedStrGem" }) }),
+					mod("MinionModifier", "LIST", { mod = mod("Dex", "BASE", nil, 0, 0, { type = "Multiplier", var = "SocketedDexGem" }) }),
+					mod("MinionModifier", "LIST", { mod = mod("Int", "BASE", nil, 0, 0, { type = "Multiplier", var = "SocketedIntGem" }) }),
+				},
+				["dynamic_minion_skills_used_in_8_seconds_damage_+%_final"] = {
+					mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "SquireSkillsUsed", actor = "parent" }) }),
+				},
+				["active_skill_minion_damage_taken_+%_final"] = {
+					mod("MinionModifier", "LIST", { mod = mod("DamageTaken", "MORE", nil) }),
+				},
+				["minion_elemental_resistance_30%"] = {
+					mod("MinionModifier", "LIST", { mod = mod("ElementalResist", "BASE", nil) }),
+					value = 30,
+				},
+				["mercenary_companion_level_equals_player_level_minus_1"] = {
+					skill("minionLevelIsPlayerLevelMinusOne", true),
+				},
+			},
 			baseFlags = {
+				minion = true,
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },

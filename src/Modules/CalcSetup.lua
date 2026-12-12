@@ -2326,9 +2326,19 @@ function calcs.initEnv(build, mode, override, specEnv)
 				socketGroupSkillListList[slotName or "noSlot"][group] = socketGroupSkillListList[slotName or "noSlot"][group] or {}
 				local socketGroupSkillList = socketGroupSkillListList[slotName or "noSlot"][group]
 				local slotHasActiveSkill = false
+				-- A minion that uses the skills socketed with it (Summon Squire): those gems become its skills, not yours
+				local minionHost
+				for _, gem in ipairs(group.gemList) do
+					if gem.enabled and gem.gemData and gem.gemData.grantedEffect.minionSkillsFromSocketedGems then
+						minionHost = gem
+						break
+					end
+				end
+				local socketedMinionEffects = { }
 
 				-- Create active skills
 				for gemIndex, gemInstance in ipairs(group.gemList) do
+					local minionGem = minionHost and gemInstance ~= minionHost
 					if gemInstance.enabled and (gemInstance.gemData or gemInstance.grantedEffect) then
 						local grantedEffectList = gemInstance.gemData and gemInstance.gemData.grantedEffectList or { gemInstance.grantedEffect }
 						for index, grantedEffect in ipairs(grantedEffectList) do
@@ -2385,6 +2395,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 								if env.mode == "MAIN" then
 									gemInstance.displayEffect = activeEffect
 								end
+								if minionGem then
+									-- created as the minion's skill in calcs.createMinionSkills; level and quality already
+									-- include your gear's gem mods, which reach these gems in game (2026-12-12)
+									t_insert(socketedMinionEffects, activeEffect)
+								else
 								local appliedSupportList = {}
 								if not group.noSupports then
 									appliedSupportList = copyTable(supportLists[group] or supportLists[slotName][group], true)
@@ -2418,9 +2433,10 @@ function calcs.initEnv(build, mode, override, specEnv)
 								end
 								t_insert(socketGroupSkillList, activeSkill)
 								t_insert(env.player.activeSkillList, activeSkill)
+								end
 							end
 						end
-						if gemInstance.gemData and not (accelerate.requirementsGems or group.gemList[gemIndex].fromNode or group.gemList[gemIndex].fromTree or group.gemList[gemIndex].fromItem) then
+						if gemInstance.gemData and not (minionGem or accelerate.requirementsGems or group.gemList[gemIndex].fromNode or group.gemList[gemIndex].fromTree or group.gemList[gemIndex].fromItem) then
 							t_insert(env.requirementsTableGems, {
 								source = "Gem",
 								sourceGem = gemInstance,
@@ -2429,6 +2445,12 @@ function calcs.initEnv(build, mode, override, specEnv)
 								Int = gemInstance.reqInt,
 							})
 						end
+					end
+				end
+
+				for _, activeSkill in ipairs(minionHost and socketGroupSkillList or { }) do
+					if activeSkill.activeEffect.srcInstance == minionHost then
+						activeSkill.socketedMinionEffects = socketedMinionEffects
 					end
 				end
 

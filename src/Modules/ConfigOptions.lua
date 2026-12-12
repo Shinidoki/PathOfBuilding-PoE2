@@ -1050,6 +1050,9 @@ Huge sets the radius to 11.
 	{ var = "companionInPresence", type = "check", label = "Is a Companion in your Presence?", ifSkillType = SkillType.CreatesCompanion, defaultState = true, apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:CompanionInPresence", "FLAG", true, "Config", { type = "Condition", var = "HaveCompanion" })
 	end },
+	{ var = "multiplierSquireSkillsUsed", type = "countAllowZero", label = "# of different skills your Squire used in the past 8s:", ifSkill = "Summon Squire", defaultPlaceholderState = 1, tooltip = "Summon Squire: 20% more damage per different skill the Squire used in the past 8 seconds.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:SquireSkillsUsed", "BASE", val, "Config")
+	end },
 	{ var = "multiplierNearbyAlly", type = "count", label = "# of Nearby Allies:", ifMult = "NearbyAlly", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:NearbyAlly", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },

@@ -292,6 +292,7 @@ function calcs.copyActiveSkill(env, mode, skill)
 		gemData = skill.activeEffect.srcInstance.gemData,
 	}
 	local newSkill = calcs.createActiveSkill(activeEffect, skill.supportList, env, env.player, skill.socketGroup, skill.summonSkill)
+	newSkill.socketedMinionEffects = skill.socketedMinionEffects
 	local newEnv, _, _, _ = calcs.initEnv(env.build, mode, env.override)
 	calcs.buildActiveSkillModList(newEnv, newSkill)
 	newSkill.skillModList = new("ModList"):ModList(newSkill.baseSkillModList)
@@ -983,7 +984,8 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 				minion.parent = env.player
 				minion.enemy = env.enemy
 			end
-			minion.level = activeSkill.skillData.minionLevelIsEnemyLevel and env.enemyLevel or
+			minion.level = activeSkill.skillData.minionLevelIsPlayerLevelMinusOne and env.build and env.build.characterLevel - 1 or
+								activeSkill.skillData.minionLevelIsEnemyLevel and env.enemyLevel or
 								activeSkill.skillData.minionLevelIsTriggeredSkillLevel and activeEffect.srcInstance.supportEffect and activeEffect.srcInstance.supportEffect.activeSkillLevel and data.minionLevelTable[activeEffect.srcInstance.supportEffect.activeSkillLevel] or
 								activeSkill.skillData.minionLevelIsPlayerLevel and (m_min(env.build and env.build.characterLevel or activeSkill.skillData.minionLevel or activeEffect.grantedEffectLevel.levelRequirement, activeSkill.skillData.minionLevelIsPlayerLevel)) or
 								activeSkill.skillData.minionLevel or data.minionLevelTable[activeSkill.activeEffect.level] or 1
@@ -1157,44 +1159,79 @@ function calcs.createMinionSkills(env, activeSkill)
 	local minionData = minion.minionData
 
 	minion.activeSkillList = { }
-	local skillIdList = { }
-	for _, skillId in ipairs(minionData.skillList) do
-		if env.data.skills[skillId] then
-			t_insert(skillIdList, skillId)
-		end
-	end
-	for _, skill in ipairs(activeSkill.skillModList:List(activeSkill.skillCfg, "ExtraMinionSkill")) do
-		if not skill.minionList or isValueInArray(skill.minionList, minion.type) then
-			t_insert(skillIdList, skill.skillId)
-		end
-	end
-	if #skillIdList == 0 then
-		-- Not ideal, but let's avoid horrible crashes if a spectre has no skills for some reason
-		t_insert(skillIdList, "MeleeAtAnimationSpeed")
-	end
-	local minionStatSetLookup = activeSkill.activeEffect.srcInstance.skillMinionSkillStatSetIndexLookup and activeSkill.activeEffect.srcInstance.skillMinionSkillStatSetIndexLookup[activeSkill.activeEffect.grantedEffect.id]
-	local minionStatSetLookupCalcs = activeSkill.activeEffect.srcInstance.skillMinionSkillStatSetIndexLookupCalcs and activeSkill.activeEffect.srcInstance.skillMinionSkillStatSetIndexLookupCalcs[activeSkill.activeEffect.grantedEffect.id]
-	for skillIndex, skillId in ipairs(skillIdList) do
-		local activeEffect = {
-			grantedEffect = env.data.skills[skillId],
-			level = 1,
-			quality = 0,
-		}
-		activeEffect.statSet = {
-			index = minionStatSetLookup and minionStatSetLookup[skillIndex] or 1,
-		}
-		activeEffect.statSetCalcs = {
-			index = minionStatSetLookupCalcs and minionStatSetLookupCalcs[skillIndex] or 1,
-		}
-		if #activeEffect.grantedEffect.levels > 1 then
-			for level, levelData in ipairs(activeEffect.grantedEffect.levels) do
-				if levelData.levelRequirement > minion.level then
-					break
-				else
-					activeEffect.level = level
+	local effectList = { }
+	if activeSkill.socketedMinionEffects and activeSkill.socketedMinionEffects[1] then
+		-- Summon Squire: the gems socketed with it, at their own level, quality and stat set
+		local gemsPerAttribute = { Str = 0, Dex = 0, Int = 0 }
+		local counted = { }
+		for _, effect in ipairs(activeSkill.socketedMinionEffects) do
+			t_insert(effectList, {
+				grantedEffect = effect.grantedEffect,
+				level = effect.level,
+				quality = effect.quality,
+				qualityId = effect.qualityId,
+				gemData = effect.gemData,
+				statSet = { index = effect.statSet and effect.statSet.index or 1 },
+				statSetCalcs = { index = effect.statSetCalcs and effect.statSetCalcs.index or 1 },
+			})
+			-- each socketed gem (not each skill it grants) adds to the attributes it requires; a single-attribute gem counts twice
+			local reqs = { }
+			for attr in pairs(gemsPerAttribute) do
+				if effect.gemData and not counted[effect.gemData] and effect.gemData["req" .. attr] > 0 then
+					t_insert(reqs, attr)
 				end
 			end
+			for _, attr in ipairs(reqs) do
+				gemsPerAttribute[attr] = gemsPerAttribute[attr] + (#reqs == 1 and 2 or 1)
+			end
+			counted[effect.gemData or effect] = true
 		end
+		for attr, count in pairs(gemsPerAttribute) do
+			minion.modDB:NewMod("Multiplier:Socketed" .. attr .. "Gem", "BASE", count, activeEffect.grantedEffect.name)
+		end
+	else
+		local skillIdList = { }
+		for _, skillId in ipairs(minionData.skillList) do
+			if env.data.skills[skillId] then
+				t_insert(skillIdList, skillId)
+			end
+		end
+		for _, skill in ipairs(activeSkill.skillModList:List(activeSkill.skillCfg, "ExtraMinionSkill")) do
+			if not skill.minionList or isValueInArray(skill.minionList, minion.type) then
+				t_insert(skillIdList, skill.skillId)
+			end
+		end
+		if #skillIdList == 0 then
+			-- Not ideal, but let's avoid horrible crashes if a spectre has no skills for some reason
+			t_insert(skillIdList, "MeleeAtAnimationSpeed")
+		end
+		local minionStatSetLookup = activeSkill.activeEffect.srcInstance.skillMinionSkillStatSetIndexLookup and activeSkill.activeEffect.srcInstance.skillMinionSkillStatSetIndexLookup[activeSkill.activeEffect.grantedEffect.id]
+		local minionStatSetLookupCalcs = activeSkill.activeEffect.srcInstance.skillMinionSkillStatSetIndexLookupCalcs and activeSkill.activeEffect.srcInstance.skillMinionSkillStatSetIndexLookupCalcs[activeSkill.activeEffect.grantedEffect.id]
+		for skillIndex, skillId in ipairs(skillIdList) do
+			local activeEffect = {
+				grantedEffect = env.data.skills[skillId],
+				level = 1,
+				quality = 0,
+			}
+			activeEffect.statSet = {
+				index = minionStatSetLookup and minionStatSetLookup[skillIndex] or 1,
+			}
+			activeEffect.statSetCalcs = {
+				index = minionStatSetLookupCalcs and minionStatSetLookupCalcs[skillIndex] or 1,
+			}
+			if #activeEffect.grantedEffect.levels > 1 then
+				for level, levelData in ipairs(activeEffect.grantedEffect.levels) do
+					if levelData.levelRequirement > minion.level then
+						break
+					else
+						activeEffect.level = level
+					end
+				end
+			end
+			t_insert(effectList, activeEffect)
+		end
+	end
+	for _, activeEffect in ipairs(effectList) do
 		local minionSkill = calcs.createActiveSkill(activeEffect, activeSkill.supportList, env, minion, nil, activeSkill)
 		calcs.buildActiveSkillModList(env, minionSkill)
 		local skillFlags
