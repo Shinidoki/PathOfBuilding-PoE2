@@ -158,6 +158,16 @@ additive increase, the multiplier will drift.
   The Squire would get the buff but not the blade count (the multiplier lives on the player).
 - Data files use CRLF; write them with `newline="\r\n"` (wire.py does).
 
+## 1.0 campaign data (Acts 5-6)
+
+- `src/Data/QuestRewards.lua`: 0.5's Interludes (its "Act 5" and "Act 6") replaced by the 1.0 Acts 5-6
+  (2026-12-12; public campaign trackers): Act 5 Restoring the Supply (5% life, area 55), Dear Veronica (+2,
+  56), The Blighted (+40 Spirit, 58), Pleasure and Pain (+2, 59; the boss is disputed between sources);
+  Act 6 Oriana (+2, 63), The Beast (+2, 64). PoB adds an act's points once the character level reaches the
+  highest area level of that act's point quests (`Build.lua`). Upstream still has 0.5 data; on a merge,
+  keep ours until upstream ships 1.0 Acts 5-6. Not checked in game. Act 4's Isle of Kin reward is also
+  disputed (points or +10% lightning resistance); unchanged here.
+
 ## Open, in order
 
 1. Squire in the PoB window: check the minion item set and minion skill dropdowns (only headless

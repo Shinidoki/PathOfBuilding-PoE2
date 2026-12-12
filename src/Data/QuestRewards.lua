@@ -227,79 +227,63 @@ return {
 		["AreaLevel"] = 51,
 		["useConfig"] = true
 	},
+	-- 1.0 Acts 5-6 (workshop fork, 2026-12-12; poe2dex and Output Lag campaign pages). Replaces 0.5's Interludes.
 	{
 		["Act"] = 5,
-		["Description"] = "Interlude 1",
-		["Area"] = "Wolvenhold",
-		["Info"] = "Oswin",
-		["Stat"] = "+2 Weapon Set Passive Skill Points",
-		["questPoints"] = 2,
-		["AreaLevel"] = 64,
-		["useConfig"] = false
-	},
-	{
-		["Act"] = 5,
-		["Description"] = "Interlude 2",
-		["Area"] = "Khari Bazaar",
-		["Info"] = "Clearing The Way",
-		["Stat"] = "+2 Weapon Set Passive Skill Points",
-		["questPoints"] = 2,
-		["AreaLevel"] = 61,
-		["useConfig"] = false
-	},
-	{
-		["Act"] = 5,
-		["Description"] = "Interlude 2",
-		["Area"] = "Khari Crossing",
-		["Info"] = "Molten Shrine",
+		["Description"] = "Act 5",
+		["Area"] = "The Cisterns",
+		["Info"] = "Restoring the Supply",
 		["Stat"] = "5% increased maximum Life",
-		["AreaLevel"] = 61,
+		["AreaLevel"] = 55,
 		["useConfig"] = true
 	},
 	{
 		["Act"] = 5,
-		["Description"] = "Interlude 2",
-		["Area"] = "Qimah",
-		["Info"] = "Seven Pillars",
-		["Options"] = {
-			"+5% to all Elemental Resistances",
-			"3% increased Movement Speed",
-			"15% increased Global Armour, Evasion and Energy Shield",
-			"20% increased Presence Area Of Effect",
-			"12% increased Cooldown Recovery Rate",
-			"+5 to all Attributes",
-			"5% increased Experience Gain\n\t-5% to all Elemental Resistances\n\t3% reduced Movement Speed\n\t15% reduced Global Armour, Evasion and Energy Shield\n\t20% reduced Presence Area Of Effect\n\t12% reduced Cooldown Recovery Rate\n\t5% reduced Attributes",
-		},
-		["AreaLevel"] = 63,
-		["useConfig"] = true
-	},
-	{
-		["Act"] = 5,
-		["Description"] = "Interlude 3",
-		["Area"] = "Kriar Village",
-		["Info"] = "Lythara",
-		["Stat"] = "+40 to Spirit",
-		["AreaLevel"] = 61,
-		["useConfig"] = true
-	},
-	{
-		["Act"] = 5,
-		["Description"] = "Interlude 3",
-		["Area"] = "Howling Caves",
-		["Info"] = "Abominable Yeti",
+		["Description"] = "Act 5",
+		["Area"] = "The Grand Arena",
+		["Info"] = "Dear Veronica",
 		["Stat"] = "+2 Weapon Set Passive Skill Points",
 		["questPoints"] = 2,
-		["AreaLevel"] = 62,
+		["AreaLevel"] = 56,
+		["useConfig"] = false
+	},
+	{
+		["Act"] = 5,
+		["Description"] = "Act 5",
+		["Area"] = "Blighted Crypt",
+		["Info"] = "The Blighted",
+		["Stat"] = "+40 to Spirit",
+		["AreaLevel"] = 58,
+		["useConfig"] = true
+	},
+	{
+		["Act"] = 5,
+		["Description"] = "Act 5",
+		["Area"] = "Den of Pleasure",
+		["Info"] = "Pleasure and Pain",
+		["Stat"] = "+2 Weapon Set Passive Skill Points",
+		["questPoints"] = 2,
+		["AreaLevel"] = 59,
 		["useConfig"] = false
 	},
 	{
 		["Act"] = 6,
-		["Description"] = "Epilog",
-		["Area"] = "Kingsmarch",
-		["Info"] = "Siege Of Oriath",
+		["Description"] = "Act 6",
+		["Area"] = "Oriana's Dream",
+		["Info"] = "Oriana, the Fractured",
 		["Stat"] = "+2 Weapon Set Passive Skill Points",
 		["questPoints"] = 2,
-		["AreaLevel"] = 62,
+		["AreaLevel"] = 63,
+		["useConfig"] = false
+	},
+	{
+		["Act"] = 6,
+		["Description"] = "Act 6",
+		["Area"] = "Nexus of Nightmare",
+		["Info"] = "The Beast",
+		["Stat"] = "+2 Weapon Set Passive Skill Points",
+		["questPoints"] = 2,
+		["AreaLevel"] = 64,
 		["useConfig"] = false
 	},
 }
