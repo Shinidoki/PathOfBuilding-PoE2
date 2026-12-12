@@ -44,9 +44,11 @@ Last updated: 2026-12-12.
   Authorize with Path of Exile → realm PoE2 → character → import tree and items/skills → save. Build:
   `src\Builds\1.0\<character>.xml`. The raw API answer of the last download is
   `src\poe_api_response.json` (git-ignored). Don't use poe.ninja's code: it drops the 1.0 weapon and gems.
-- **Run the workshop MCP engine on the fork:** set `POE2_MCP_DATA` to a folder whose
-  `pob/PathOfBuilding-PoE2` is a junction to this repo (scripts must pass the env to the server; they
-  only pass `.mcp.json`'s by default). Not yet the default engine.
+- **The workshop runs on the fork** for the Knight build (2026-12-12): `PoE2/tools/fork-data` has
+  `pob/PathOfBuilding-PoE2` (a junction to this repo) and `corpus.sqlite`; `POE2_MCP_DATA` pointing there
+  selects it. The knight scripts set it themselves; the MCP server `poe2-build-fork` (in `.mcp.json`) has it.
+  The shim detects the fork and skips its own Squire layer and support patches. The plain `poe2-build`
+  server stays on PoB 0.25.0 for the 0.5 builds. Uncommitted fork changes are live for the workshop at once.
 
 ## State per skill (Knight build)
 
@@ -115,6 +117,7 @@ additive increase, the multiplier will drift.
 1. Squire in the PoB window: check the minion item set and minion skill dropdowns (only headless
    runs so far). Intimidate's Shockwave
    is far below the game (see table): find what it scales with (warcry power? player's weapon?).
-2. Workshop side: 1.0 weapon bases in `builds/1.0/knight-squire/make_stages.py`, point the engine at
-   the fork, rerun stages and guide, remove the shim's `SWORD_GEMS` / Squire layer once the fork covers them.
+2. Optional cleanup: the workshop shim's `SWORD_GEMS`, Squire layer and support patches now only serve PoB
+   0.25.0 (on the fork they step aside, server `2f97ee2`). Delete them with their tests once no build needs
+   the sword skills on 0.25.0.
 3. When upstream PoB wires these skills: merge, compare with our numbers, drop our versions.
