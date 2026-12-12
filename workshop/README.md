@@ -17,7 +17,7 @@ Last updated: 2026-12-12.
 - Work branch: **`workshop/knight-1.0`**. Never push without asking the owner.
 - Commits: `61adcb1` Worldcutter, Bloodied Blade, main-hand attack time; `b33170d` sword skill flags,
   Brutality, tooltip calibration; `9bd1820` tooltip.lua; `3214048` Bloodied Blade Explosion melee;
-  `7153fe3` Buried Blade, Combo Finisher, Galvanising Blades, Overchannel.
+  `7153fe3` Buried Blade, Combo Finisher, Galvanising Blades, Overchannel; `442952d` Summon Squire.
 
 ## How to
 
@@ -32,6 +32,13 @@ Last updated: 2026-12-12.
   prints per-hit ranges by damage type, average hit, speed, crit, accuracy and the MORE/INC damage mods
   for every stat set of the given socket groups; `5.2` reads group 5's second skill (Earthrend's Buried Blade). It switches off enemy mitigation and the config ticks
   poe.ninja's import sets (banner planted, crit/hit recently, enemy bleeding/chilled/ignited).
+- **Compare the Squire with its in-game panel:** from `src`,
+  `<PoB's LuaJIT> ../workshop/squire.lua <build.xml> <squire items.txt> [character level] [skills used]`
+  adds the Squire's items (in-game copies separated by `=====`) as an item set "Squire" and prints its
+  level, defences, attributes and each skill's hit. Pass 0 skills used: the panel is read out of combat.
+- **Give the Squire gear in PoB:** Summon Squire has its own item set, picked like Manifest Weapon's (the
+  minion item set dropdown when Summon Squire is the main skill; saved as `skillMinionItemSet` on the gem).
+  Default: the first item set, i.e. your own gear.
 - **Get the test character:** run the fork's PoB (`runtime\Path{space}of{space}Building-PoE2.exe`,
   dev mode: settings, OAuth token and builds stay in `src`, all git-ignored), Import/Export Build →
   Authorize with Path of Exile → realm PoE2 → character → import tree and items/skills → save. Build:
@@ -59,7 +66,8 @@ Last updated: 2026-12-12.
 | Combo Finisher I/II | 40% / 50% more, always (the skill waits for Combo) | no |
 | Galvanising Blades I/II | 3% / 4% more melee weapon damage per blade, config "# of Buried Blades in your Presence", up to 5; buff on you and minions | no |
 | Overchannel | 15% more damage (+ area stat) behind config tick "Channelled long enough for Overchannel?"; empowering the next skill not modelled | no |
-| Summon Squire (`SquireCompanionPlayer`) | gem stats only, **no minion entry** | – |
+| Summon Squire (`SquireCompanionPlayer`) | minion `SquireCompanion` (poe2db, workshop entry), own item set, all 10 slots; gems socketed with it become its skills (`minionSkillsFromSocketedGems`, CalcSetup → `createMinionSkills`) at gem level + your gear's gem levels; stats: +6 all attributes per level, +25/+50 per socketed gem, 80% less damage taken, +30% elemental res, level − 1, 20% more per skill used (config, 0 allowed); 20% life regen from the panel | defences, attributes, level exact; Engage 33–68 avg 54.54 exact (L27, gem 8, 0 skills used) |
+| Intimidate (Squire) | its Shockwave computes as an attack with the Squire's weapon | **no**: game 113–211 phys + 9–15 fire, fork 23–47 |
 
 ## Calibrations (cause unknown, one data point each)
 
@@ -86,9 +94,12 @@ additive increase, the multiplier will drift.
   Claymore); armour bases from our stages still exist. Rippled Longsword and Bastard Sword are in.
 - The PoE API character answer has no Squire equipment (only the Summon Squire gem with Engage and
   Intimidate). Squire gear is entered by hand.
-- The Squire panel's Engage tooltip shows the player's accuracy (704) and Armour Break 15 (from the
-  player's sword): it may be computed with the player's weapon. Don't calibrate the Squire on it until
-  that is clear.
+- Two Engage tooltips exist. The gem tooltip in your skill panel (184–342) uses *your* weapon and stats
+  (accuracy 704, your sword's Armour Break). The Squire panel (33–68) uses the Squire's: calibrate on that.
+- The Squire panel shows hits without its "20% more per different skill used in 8 s" (it has used none
+  out of combat): 33–68 = weapon × 1.04 × (1 + 15% − 0) exactly, no 20%.
+- Not modelled: Toughness ("combined life +%" goes to Toughness, not life; your minion life nodes still
+  raise its life here), supports on its skills (PoB applies the group's supports, if any), Squire AI.
 - Bleeding changed in 1.0 (patch notes l.1050–1052): 30% of the hit's physical damage per second (was 15%),
   8 s on monsters (players and minions keep 5 s). Upstream `dev` has both (`BleedingHitDamagePercentPerMinute`
   1800, `BaseBleedingDuration` 8); PoB 0.25.0, the workshop's engine, still has 15% / 5 s.
@@ -101,9 +112,9 @@ additive increase, the multiplier will drift.
 
 ## Open, in order
 
-1. Squire: port the workshop layer (`PoE2/tools/poe2-build-mcp/pob/pob_headless.lua`, `SQUIRE_DATA`,
-   minion from poe2db, item set "Squire", socket group "Squire") onto `SquireCompanionPlayer`, as fork
-   code so the PoB window shows it too. Then Engage against its tooltip.
+1. Squire in the PoB window: check the minion item set and minion skill dropdowns (only headless
+   runs so far). Intimidate's Shockwave
+   is far below the game (see table): find what it scales with (warcry power? player's weapon?).
 2. Workshop side: 1.0 weapon bases in `builds/1.0/knight-squire/make_stages.py`, point the engine at
    the fork, rerun stages and guide, remove the shim's `SWORD_GEMS` / Squire layer once the fork covers them.
 3. When upstream PoB wires these skills: merge, compare with our numbers, drop our versions.
