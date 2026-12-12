@@ -1,1 +1,1 @@
-{"flags": ["attack", "area"]}
+{"flags": ["attack", "area"], "baseMods": ["mod(\"Speed\", \"MORE\", -37, ModFlag.Attack)"], "note": "Speed as the Strikes set. Damage not checked against a tooltip yet; melee flag unknown."}

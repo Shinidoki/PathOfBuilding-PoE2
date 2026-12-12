@@ -23191,7 +23191,7 @@ skills["ChannelledBloodiedBladePlayer"] = {
 				area = true,
 			},
 			baseMods = {
-				skill("dpsMultiplier", 2),
+				mod("Speed", "MORE", -37, ModFlag.Attack),
 			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 120 },
@@ -23256,6 +23256,9 @@ skills["ChannelledBloodiedBladePlayer"] = {
 			baseFlags = {
 				attack = true,
 				area = true,
+			},
+			baseMods = {
+				mod("Speed", "MORE", -37, ModFlag.Attack),
 			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 120 },
@@ -23502,6 +23505,9 @@ skills["ChargedSlashPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "charged_slash_statset_0",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "melee_range_+", 5 },
@@ -23566,6 +23572,12 @@ skills["ChargedSlashPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "charged_slash_statset_1",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
+			},
+			baseMods = {
+				mod("Damage", "MORE", 19),
 			},
 			constantStats = {
 				{ "melee_range_+", 5 },
@@ -23631,6 +23643,8 @@ skills["ChargedSlashPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "charged_slash_statset_2",
 			baseFlags = {
+				attack = true,
+				projectile = true,
 			},
 			constantStats = {
 				{ "active_skill_shock_chance_+%_final", 325 },
@@ -24036,6 +24050,9 @@ skills["EarthrendPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "earthrend",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "plunging_blade_minimum_target_distance", 30 },
@@ -24097,6 +24114,9 @@ skills["EarthrendPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "earthrend",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 60 },
@@ -24347,6 +24367,9 @@ skills["EngagePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "engage",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "melee_range_+", 8 },
@@ -24413,6 +24436,8 @@ skills["EngagePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "engage",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 20 },
@@ -26914,6 +26939,12 @@ skills["ChannelledSandScourPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "channelled_sand_scour_statset_0",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
+			},
+			baseMods = {
+				mod("Speed", "MORE", -23, ModFlag.Attack),
 			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 120 },
@@ -26977,6 +27008,12 @@ skills["ChannelledSandScourPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "channelled_sand_scour_statset_1",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
+			},
+			baseMods = {
+				mod("Speed", "MORE", -23, ModFlag.Attack),
 			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 120 },
@@ -27933,6 +27970,8 @@ skills["SkewerPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "Skewer",
 			baseFlags = {
+				attack = true,
+				melee = true,
 			},
 			constantStats = {
 				{ "attack_maximum_action_distance_+", 20 },

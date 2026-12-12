@@ -1,0 +1,1 @@
+{"flags": ["attack", "melee", "area"], "baseMods": ["mod(\"Speed\", \"MORE\", -23, ModFlag.Attack)"], "note": "Disks take melee modifiers: in-game disk/strike ratio 0.33 = 28%/85% (gem level 5)."}

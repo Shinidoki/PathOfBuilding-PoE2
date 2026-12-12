@@ -1,0 +1,1 @@
+{"flags": ["attack", "melee", "area"], "baseMods": ["mod(\"Damage\", \"MORE\", 19)"], "note": "Calibrated: the in-game Readied Spin hits 19% harder than Base (gem level 10) although both have 124% of base in the data; cause unknown."}

@@ -1378,10 +1378,11 @@ statMap = {
 #skill ChannelledBloodiedBladePlayer
 #set ChannelledBloodiedBladePlayer
 #flags attack melee area
-#baseMod skill("dpsMultiplier", 2)
+#baseMod mod("Speed", "MORE", -37, ModFlag.Attack)
 #mods
 #set ChannelledBloodiedBladeExplodePlayer
 #flags attack area
+#baseMod mod("Speed", "MORE", -37, ModFlag.Attack)
 #mods
 #skillEnd
 
@@ -1393,13 +1394,14 @@ statMap = {
 
 #skill ChargedSlashPlayer
 #set ChargedSlashPlayer
-#flags
+#flags attack melee area
 #mods
 #set ChargedSlashReadyStancePlayer
-#flags
+#flags attack melee area
+#baseMod mod("Damage", "MORE", 19)
 #mods
 #set ChargedSlashReadyStanceBeamPlayer
-#flags
+#flags attack projectile
 #mods
 #skillEnd
 
@@ -1417,10 +1419,10 @@ statMap = {
 
 #skill EarthrendPlayer
 #set EarthrendPlayer
-#flags
+#flags attack melee area
 #mods
 #set EarthrendReadiedPlayer
-#flags
+#flags attack melee area
 #mods
 #skillEnd
 
@@ -1432,10 +1434,10 @@ statMap = {
 
 #skill EngagePlayer
 #set EngagePlayer
-#flags
+#flags attack melee area
 #mods
 #set EngageShockwavePlayer
-#flags
+#flags attack area
 #mods
 #skillEnd
 
@@ -1552,10 +1554,12 @@ statMap = {
 
 #skill ChannelledSandScourPlayer
 #set ChannelledSandScourPlayer
-#flags
+#flags attack melee area
+#baseMod mod("Speed", "MORE", -23, ModFlag.Attack)
 #mods
 #set ChannelledSandScourSandSlashPlayer
-#flags
+#flags attack melee area
+#baseMod mod("Speed", "MORE", -23, ModFlag.Attack)
 #mods
 #skillEnd
 
@@ -1601,7 +1605,7 @@ statMap = {
 
 #skill SkewerPlayer
 #set SkewerPlayer
-#flags
+#flags attack melee
 #mods
 #skillEnd
 
