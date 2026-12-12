@@ -1381,7 +1381,7 @@ statMap = {
 #baseMod mod("Speed", "MORE", -37, ModFlag.Attack)
 #mods
 #set ChannelledBloodiedBladeExplodePlayer
-#flags attack area
+#flags attack melee area
 #baseMod mod("Speed", "MORE", -37, ModFlag.Attack)
 #mods
 #skillEnd

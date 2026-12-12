@@ -1,1 +1,11 @@
-{"flags": ["attack", "area"], "baseMods": ["mod(\"Speed\", \"MORE\", -37, ModFlag.Attack)"], "note": "Speed as the Strikes set. Damage not checked against a tooltip yet; melee flag unknown."}
+{
+ "flags": [
+  "attack",
+  "melee",
+  "area"
+ ],
+ "baseMods": [
+  "mod(\"Speed\", \"MORE\", -37, ModFlag.Attack)"
+ ],
+ "note": "Speed as the Strikes set. Melee: the in-game Explosion tab (2026-12-12, gem level 9) is 363-676, avg 548.07 = 125%/109% of the Strikes, so it takes the same melee modifiers."
+}

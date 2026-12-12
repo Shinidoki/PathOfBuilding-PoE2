@@ -23255,6 +23255,7 @@ skills["ChannelledBloodiedBladePlayer"] = {
 			statDescriptionScope = "channelled_bloodied_blade_statset_1",
 			baseFlags = {
 				attack = true,
+				melee = true,
 				area = true,
 			},
 			baseMods = {
