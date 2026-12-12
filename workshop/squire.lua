@@ -63,7 +63,18 @@ for i = 1, 20 do
     print(string.format("Squire level %d | life %s regen %.1f ES %s armour %s evasion %s | res F/C/L/Ch %s/%s/%s/%s | Str/Dex/Int %s/%s/%s",
       m.level, o.Life, o.LifeRegenRecovery or 0, o.EnergyShield, o.Armour, o.Evasion, o.FireResist, o.ColdResist, o.LightningResist, o.ChaosResist, o.Str, o.Dex, o.Int))
   end
-  local mh = o.MainHand or o
-  print(string.format("== %s gem level %d | hit %s-%s avg %.2f | APS %.3f | crit %.1f | DPS %.1f",
-    m.mainSkill.activeEffect.grantedEffect.name, m.mainSkill.activeEffect.level, tostring(mh.TotalMin), tostring(mh.TotalMax), mh.AverageHit or 0, o.Speed or 0, o.CritChance or 0, o.TotalDPS or 0))
+  local ae = m.mainSkill.activeEffect
+  local id, src = ae.grantedEffect.id
+  for _, gi in ipairs(build.skillsTab.socketGroupList[g].gemList) do -- the socketed gem the stat set is stored on
+    for _, ge in ipairs(gi.gemData and gi.gemData.grantedEffectList or {}) do if ge.id == id then src = gi end end
+  end
+  for s = 1, #ae.grantedEffect.statSets do -- every tab of the skill (Engage: Engage, Explosion)
+    src.statSet = src.statSet or {}; src.statSetCalcs = src.statSetCalcs or {}
+    src.statSet[id], src.statSetCalcs[id], src.statSet.index, src.statSetCalcs.index = s, s, s, s
+    build.buildFlag = true; runCallback("OnFrame")
+    o = build.calcsTab.mainOutput.Minion
+    local mh = o.MainHand or o
+    print(string.format("== %s [%s] gem level %d | hit %s-%s avg %.2f | APS %.3f | crit %.1f | DPS %.1f",
+      ae.grantedEffect.name, ae.grantedEffect.statSets[s].label or s, ae.level, tostring(mh.TotalMin), tostring(mh.TotalMax), mh.AverageHit or 0, o.Speed or 0, o.CritChance or 0, o.TotalDPS or 0))
+  end
 end

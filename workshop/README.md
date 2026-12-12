@@ -35,7 +35,7 @@ Last updated: 2026-12-12.
   poe.ninja's import sets (banner planted, crit/hit recently, enemy bleeding/chilled/ignited).
 - **Compare the Squire with its in-game panel:** from `src`,
   `<PoB's LuaJIT> ../workshop/squire.lua <build.xml> <squire items.txt> [character level] [skills used]`
-  adds the Squire's items (in-game copies separated by `=====`) as an item set "Squire" and prints its
+  (prints every stat set of each Squire skill) adds the Squire's items (in-game copies separated by `=====`) as an item set "Squire" and prints its
   level, defences, attributes and each skill's hit. Pass 0 skills used: the panel is read out of combat.
 - **Give the Squire gear in PoB:** Summon Squire has its own item set, picked like Manifest Weapon's (the
   minion item set dropdown when Summon Squire is the main skill; saved as `skillMinionItemSet` on the gem).
@@ -62,7 +62,7 @@ Last updated: 2026-12-12.
 | Earthrend (Fissures, Earthrend) | flags only | Fissures exact (gem level 10); the "Earthrend" set has no in-game tab |
 | Buried Blade (Eruption, Charged Blades; Earthrend's 2nd skill) | flags; eruption melee + area, zap attack only (`attack_is_not_melee_override`) | exact (gem level 10) |
 | Bloodied Blade bleeding (Explosion) | upstream 1.0 bleed: 30% of the hit per second, 8 s on monsters | exact range 105.9–197.4 |
-| Engage (Engage, Explosion) | flags; Explosion melee (2026-12-12) | exact on the player side (gem level 8): Engage 184–342, Explosion 290–539 avg 437.3 |
+| Engage (Engage, Explosion) | flags; Explosion melee (2026-12-12) | exact on the player side (gem level 8): Engage 184–342, Explosion 290–539 avg 437.3; on the Squire (panel in the hideout): Engage 33–68 avg 54.54, Explosion 53–108 avg 86.94 |
 | Skewer | flags only | no |
 | Brutality I/II | gain 25% / 30% of damage as physical, 50% less elemental (`SkillStatMap.lua`) | II exact via Bloodied Blade |
 | Concentrated Area, Lightning Attunement, Elemental Penetration | already mapped upstream | via Bloodied Blade / Charged Slash |
@@ -70,7 +70,7 @@ Last updated: 2026-12-12.
 | Galvanising Blades I/II | 3% / 4% more melee weapon damage per blade, config "# of Buried Blades in your Presence", up to 5; buff on you and minions | no |
 | Overchannel | 15% more damage (+ area stat) behind config tick "Channelled long enough for Overchannel?"; empowering the next skill not modelled | no |
 | Summon Squire (`SquireCompanionPlayer`) | minion `SquireCompanion` (poe2db, workshop entry), own item set, all 10 slots; gems socketed with it become its skills (`minionSkillsFromSocketedGems`, CalcSetup → `createMinionSkills`) at gem level + your gear's gem levels; stats: +6 all attributes per level, +25/+50 per socketed gem, 80% less damage taken, +30% elemental res, level − 1, 20% more per skill used (config, 0 allowed); 20% life regen from the panel | defences, attributes, level exact; Engage 33–68 avg 54.54 exact (L27, gem 8, 0 skills used) |
-| Intimidate Shockwave | flags attack, melee, area (2026-12-12) | player side 117–218 phys + 9–16 fire against the game's 113–211 + 9–15: one 10% increased source too many (probably the tooltip was read at L27, one passive earlier); Squire panel 23–47 not yet read in game |
+| Intimidate Shockwave | flags attack, melee, area (2026-12-12) | player side exact: 117–218 phys + 9–16 fire, avg 189.9, 0.74 s (the older 113–211 was a stale read). The **Squire panel shows the same player-side values** for the Squire's Intimidate (your crit, accuracy, Armour Break, your sword's fire), while the fork computes the Squire's shockwave with its own weapon (23–47). Open: does the Squire's Intimidate empower *your* attacks? |
 
 ## Calibrations (cause unknown, one data point each)
 
@@ -101,6 +101,9 @@ additive increase, the multiplier will drift.
   gem levels): Engage 184–342 and Explosion 290–539 come out exact on the player in the fork. The game's
   Intimidate shockwave 113–211 was such a tooltip, so it was never a target for the Squire's 23–47.
   Calibrate Squire skills only on the Squire panel.
+- **The Squire panel shows your own stats in town** (the Squire does not spawn there); read it in the hideout or
+  a map. In the hideout its Engage tabs are the Squire's, but its Intimidate Shockwave tab is your own
+  (2026-12-12).
 - Two Engage tooltips exist. The gem tooltip in your skill panel (184–342) uses *your* weapon and stats
   (accuracy 704, your sword's Armour Break). The Squire panel (33–68) uses the Squire's: calibrate on that.
 - The Squire panel shows hits without its "20% more per different skill used in 8 s" (it has used none
@@ -120,8 +123,9 @@ additive increase, the multiplier will drift.
 ## Open, in order
 
 1. Squire in the PoB window: check the minion item set and minion skill dropdowns (only headless
-   runs so far). Intimidate: ask the player for a fresh shockwave tooltip (skill panel, with the level) and
-   the Squire panel's shockwave, to settle the 3% left and the Squire side.
+   runs so far). Intimidate on the Squire: the game shows its shockwave with your stats. Find out in game
+   whether the Squire's warcry empowers your melee attacks (buff on you, shockwaves from your hits); if so,
+   model the shockwave as yours, not the Squire's.
 2. Optional cleanup: the workshop shim's `SWORD_GEMS`, Squire layer and support patches now only serve PoB
    0.25.0 (on the fork they step aside, server `2f97ee2`). Delete them with their tests once no build needs
    the sword skills on 0.25.0.
