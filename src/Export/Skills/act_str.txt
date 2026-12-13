@@ -1404,7 +1404,6 @@ statMap = {
 #mods
 #set ChargedSlashReadyStancePlayer
 #flags attack melee area
-#baseMod mod("Damage", "MORE", 19)
 #mods
 #set ChargedSlashReadyStanceBeamPlayer
 #flags attack projectile
