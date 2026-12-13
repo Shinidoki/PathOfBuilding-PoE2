@@ -187,3 +187,11 @@ additive increase, the multiplier will drift.
    0.25.0 (on the fork they step aside, server `2f97ee2`). Delete them with their tests once no build needs
    the sword skills on 0.25.0.
 3. When upstream PoB wires these skills: merge, compare with our numbers, drop our versions.
+4. Lead the Crusade (Knight, node 52121) gives no damage: its first line, "Skills which require Glory generate
+   3 Glory every 2 seconds", does not parse, and the tree parser's line-joining then swallows "15% more Damage
+   while a single Rare or Unique enemy is in your Presence" (ModCache 9949-9953). Fix: parse the Glory line
+   (a no-op mod is enough). Found 2026-12-13 on the L90 endgame plan; there it is +15.5% Worldcutter as a custom mod.
+5. Squire gear that acts on "Allies in your Presence" (Leer Cast's 50% increased damage, an ally sceptre's added
+   damage and resistances) does not reach the player: no change with the item in the Squire's item set
+   (2026-12-13). In game, Lochtonial Caress's charge sharing from the Squire does reach the player. Model the Squire's
+   presence auras on the player, as PoB does for aura-granting minions.
