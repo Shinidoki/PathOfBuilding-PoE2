@@ -28559,6 +28559,9 @@ skills["WorldcutterPlayer"] = {
 				area = true,
 				duration = true,
 			},
+			baseMods = {
+				skill("dotIsArea", true),
+			},
 			constantStats = {
 				{ "melee_range_+", 13 },
 				{ "world_cutter_damage_+%_final_per_additional_stage", 150 },

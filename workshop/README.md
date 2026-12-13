@@ -64,7 +64,7 @@ Last updated: 2026-12-12.
 
 | Skill / support | Wired | Checked against game |
 |---|---|---|
-| Worldcutter (Strike, Blood, Sand) | flags; 150% more per Stage after the first, config "# of Stages on release" (`worldcutterStages`, default 3); own 2.67 s attack time; Sand-Enhanced takes melee modifiers; a skill's own DoT no longer takes melee modifiers (`CalcOffence.lua`, unless `dotIsMelee`; only Blood Ground has one) | partly (gem level 13 = 11+2, Combo Finisher II, Brutality II, Concentrated Area; 2026-12-12): Strike = Blood-Enhanced hit, Strike/Sand hit ratio 6.96 exact (fork was 9.8 without melee), durations 10.56 s / 1.58 s exact. Blood Ground: game 64.4/s from base 39.95/s (×1.61); fork 59.9 (×1.5, Combo Finisher only; was 136.6 with melee). Not checked: absolute hit, attack time 2.44 s (no current import) |
+| Worldcutter (Strike, Blood, Sand) | flags; 150% more per Stage after the first, config "# of Stages on release" (`worldcutterStages`, default 3); own 2.67 s attack time; Sand-Enhanced takes melee modifiers; a skill's own DoT no longer takes melee modifiers (`CalcOffence.lua`, unless `dotIsMelee`; only Blood Ground has one) | partly (gem level 13 = 11+2, Combo Finisher II, Brutality II, Concentrated Area; 2026-12-12): Strike = Blood-Enhanced hit, Strike/Sand hit ratio 6.96 exact (fork was 9.8 without melee), durations 10.56 s / 1.58 s exact. Blood Ground is an area DoT (`dotIsArea`, 2026-12-13: Concentrated Area's 30% more applies). **Re-import 2026-12-13 (L44, real weapon and tree): hit exact** (phys 743.2–1384.8, fire 21.7–37.8, Sand wall 106.7–198.8 = game 743–1385 / 22–38 / 107–199; avg 1148.4 vs 1148.7), **Blood Ground exact** (64.4/s = base × 1.24 ring × 1.30 Concentrated Area). Open: attack time 2.469 s vs game 2.44 s (−1.2%); accuracy 1124 vs 1118, so the character may have levelled since the tooltip: re-read both |
 | Bloodied Blade Strikes | flags; calibrated speed −37% | exact (gem level 9) |
 | Bloodied Blade Explosion | flags incl. melee; speed −37% | exact |
 | Charged Slash Base / Readied Spin / Projectiles | flags; Spin +19% more (calibrated) | exact (gem level 10) |
@@ -133,6 +133,7 @@ additive increase, the multiplier will drift.
 - Config `count` placeholders (`defaultPlaceholderState`) are applied as values when the box is empty.
 - 1.0 removed the 0.5 two-handed sword names (Ancient Greatblade, Keen/Iron Greatsword, Blessed
   Claymore); armour bases from our stages still exist. Rippled Longsword and Bastard Sword are in.
+- **Skewer socketed on the Squire breaks GGG's character API** (Dennis's bisect, 2026-12-13): `/character/poe2/<name>` answers HTTP 500 `{"error":{"code":4,"message":"Internal error"}}` while Skewer is in a Squire skill slot; with it removed the import works. Import without it, then add Skewer to the Summon Squire group by hand (same gem level as the other Squire gems).
 - The PoE API character answer has no Squire equipment (only the Summon Squire gem with Engage and
   Intimidate). Squire gear is entered by hand.
 - **A Squire gem's tooltip in your own skill panel is computed as if you used it** (your weapon, tree and

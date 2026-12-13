@@ -1665,6 +1665,7 @@ statMap = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst", limit = 2 }),
 	},
 },
+#baseMod skill("dotIsArea", true)
 #mods
 #set WorldcutterSandPlayer
 #flags attack melee area duration
