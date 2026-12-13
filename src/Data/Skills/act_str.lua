@@ -23219,7 +23219,7 @@ skills["ChannelledBloodiedBladePlayer"] = {
 				area = true,
 			},
 			baseMods = {
-				mod("Speed", "MORE", -37, ModFlag.Attack),
+				skill("attackSpeedMultiplier", -43.75),
 			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 120 },
@@ -23287,7 +23287,7 @@ skills["ChannelledBloodiedBladePlayer"] = {
 				area = true,
 			},
 			baseMods = {
-				mod("Speed", "MORE", -37, ModFlag.Attack),
+				skill("attackSpeedMultiplier", -43.75),
 			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 120 },
