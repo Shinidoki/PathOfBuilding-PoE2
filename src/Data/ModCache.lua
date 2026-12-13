@@ -6793,7 +6793,7 @@ c["Breaks Armour equal to 40% of damage from Hits with this weapon"]={nil,"Break
 c["Breaks Armour equal to 40% of damage from Hits with this weapon Fully Armour Broken enemies you kill with Hits Shatter"]={nil,"Breaks Armour equal to 40% of damage from Hits with this weapon Fully Armour Broken enemies you kill with Hits Shatter "}
 c["Brinerot Arc Chains an additional time"]={nil,"Brinerot Arc Chains an additional time "}
 c["Brinerot Arc Chains an additional time Conduit of the Stormy Seas creates two Conduits"]={nil,"Brinerot Arc Chains an additional time Conduit of the Stormy Seas creates two Conduits "}
-c["Buffs on you expire 10% slower"]={{[1]={[1]={skillType=5,type="SkillType"},flags=0,keywordFlags=0,name="Duration",type="INC",value=10}},nil}
+c["Buffs on you expire 10% slower"]={{[1]={[1]={skillType=5,type="SkillType"},[2]={neg=true,skillType=89,type="SkillType"},flags=0,keywordFlags=0,name="Duration",type="INC",value=10}},nil}
 c["Bulwark"]={{[1]={flags=0,keywordFlags=0,name="Keystone",type="LIST",value="Bulwark"},[2]={flags=0,keywordFlags=0,name="Condition:HaveBulwark",type="FLAG",value=true}},nil}
 c["Buried Blades are Ancestrally Boosted"]={nil,"Buried Blades are Ancestrally Boosted "}
 c["Burning Enemies you kill have a 5% chance to Explode, dealing a"]={nil,"Burning Enemies you kill have a 5% chance to Explode, dealing a "}

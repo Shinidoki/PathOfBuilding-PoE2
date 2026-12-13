@@ -2003,7 +2003,7 @@ skills["ThornsPlayer"] = {
 
 #skill HonourboundBladeShockwavePlayer
 #set HonourboundBladeShockwavePlayer
-#flags
+#flags attack melee area
 #mods
 #skillEnd
 
