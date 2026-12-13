@@ -125,6 +125,9 @@ additive increase, the multiplier will drift.
 
 ## Findings
 
+- A Squire's socketed gems need the player's attributes (game, 2026-12-13: Sniper's Mark gem level 10
+  on the Squire asks for 65 Dex). `CalcSetup.lua` had left them out of `requirementsTableGems`; now
+  counted (ReqDex 65 on the L52 import, exact).
 - PoB's per-hit ranges (`MainHand.PhysicalMin` etc.) include enemy armour; in-game tooltips don't.
   Compare with enemy armour 0 and no boss. Armour also makes one big hit lose less than two small ones.
 - PoB applied a skill's own `attackTime` only to the off hand; the main hand now uses it too

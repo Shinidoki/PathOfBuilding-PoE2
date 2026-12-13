@@ -2440,7 +2440,8 @@ function calcs.initEnv(build, mode, override, specEnv)
 								end
 							end
 						end
-						if gemInstance.gemData and not (minionGem or accelerate.requirementsGems or group.gemList[gemIndex].fromNode or group.gemList[gemIndex].fromTree or group.gemList[gemIndex].fromItem) then
+						-- a Squire's gems still need your attributes (game, 2026-12-13: Sniper's Mark gem level 10 on the Squire asks you for 65 Dex)
+						if gemInstance.gemData and not (accelerate.requirementsGems or group.gemList[gemIndex].fromNode or group.gemList[gemIndex].fromTree or group.gemList[gemIndex].fromItem) then
 							t_insert(env.requirementsTableGems, {
 								source = "Gem",
 								sourceGem = gemInstance,
