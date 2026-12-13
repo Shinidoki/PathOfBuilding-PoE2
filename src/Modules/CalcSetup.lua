@@ -2384,7 +2384,10 @@ function calcs.initEnv(build, mode, override, specEnv)
 								if gemInstance.gemData then
 									local playerItems = env.player.itemList
 									local socketedIn = playerItems[groupCfg.slotName] and playerItems[groupCfg.slotName].sockets and playerItems[groupCfg.slotName].sockets[gemIndex]
-									applyGemMods(activeEffect, socketedIn and getGemModList(env, groupCfg, socketedIn.color, gemIndex) or propertyModList)
+									-- your gear's gem levels do not reach a Squire's gems (2026-12-13 tooltip); createMinionSkills adds the Squire's own
+									if not minionGem then
+										applyGemMods(activeEffect, socketedIn and getGemModList(env, groupCfg, socketedIn.color, gemIndex) or propertyModList)
+									end
 									if not processedSockets[gemInstance] then
 										processedSockets[gemInstance] = true
 										applySocketMods(env, gemInstance.gemData, groupCfg, gemIndex, playerItems[groupCfg.slotName] and playerItems[groupCfg.slotName].name)
@@ -2398,8 +2401,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 									gemInstance.displayEffect = activeEffect
 								end
 								if minionGem then
-									-- created as the minion's skill in calcs.createMinionSkills; level and quality already
-									-- include your gear's gem mods, which reach these gems in game (2026-12-12)
+									-- created as the minion's skill in calcs.createMinionSkills, which adds the Squire's own gear's gem mods
 									t_insert(socketedMinionEffects, activeEffect)
 								else
 								local appliedSupportList = {}

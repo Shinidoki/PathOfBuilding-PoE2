@@ -1164,8 +1164,22 @@ function calcs.createMinionSkills(env, activeSkill)
 		-- Summon Squire: the gems socketed with it, at their own level, quality and stat set
 		local gemsPerAttribute = { Str = 0, Dex = 0, Int = 0 }
 		local counted = { }
+		-- gem levels from the Squire's own items (e.g. +2 to Level of all Melee Skills on its weapon), not from yours (2026-12-13 tooltips)
+		local squireItemMods = new("ModList")
+		if minion.itemSet and minion.uses then
+			for slotName, slot in pairs(env.build.itemsTab.slots) do
+				if minion.uses[slotName] then
+					local setSlot = minion.itemSet[slot.weaponSet and weaponSetSlotName(slotName, minion.itemSet.weaponSet) or slotName]
+					local item = setSlot and env.build.itemsTab.items[setSlot.selItemId]
+					if item then
+						squireItemMods:AddList(item.modList or item.slotModList[slot.slotNum])
+					end
+				end
+			end
+		end
+		local squireGemMods = squireItemMods:Tabulate("LIST", { }, "GemProperty")
 		for _, effect in ipairs(activeSkill.socketedMinionEffects) do
-			t_insert(effectList, {
+			local minionEffect = {
 				grantedEffect = effect.grantedEffect,
 				level = effect.level,
 				quality = effect.quality,
@@ -1173,7 +1187,24 @@ function calcs.createMinionSkills(env, activeSkill)
 				gemData = effect.gemData,
 				statSet = { index = effect.statSet and effect.statSet.index or 1 },
 				statSetCalcs = { index = effect.statSetCalcs and effect.statSetCalcs.index or 1 },
-			})
+			}
+			for _, mod in ipairs(squireGemMods) do
+				local value = mod.value
+				local match = true
+				for _, keyword in ipairs(value.keywordList or { value.keyword }) do
+					if not calcLib.gemIsType(minionEffect, keyword, true) then
+						match = false
+						break
+					end
+				end
+				for req, val in pairs(value.gemRequirements or { }) do
+					match = match and minionEffect.gemData[req] > val
+				end
+				if match then
+					minionEffect[value.key] = (minionEffect[value.key] or 0) + value.value
+				end
+			end
+			t_insert(effectList, minionEffect)
 			-- each socketed gem (not each skill it grants) adds to the attributes it requires; a single-attribute gem counts twice
 			local reqs = { }
 			for attr in pairs(gemsPerAttribute) do
