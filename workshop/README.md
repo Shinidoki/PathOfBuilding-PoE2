@@ -176,6 +176,15 @@ additive increase, the multiplier will drift.
   highest area level of that act's point quests (`Build.lua`). Upstream still has 0.5 data; on a merge,
   keep ours until upstream ships 1.0 Acts 5-6. Not checked in game. Act 4's Isle of Kin reward is also
   disputed (points or +10% lightning resistance); unchanged here.
+- **Character import keeps the build's quest rewards (2026-12-14, `src/Classes/ImportTab.lua`).** The import
+  re-derives every reward from the character's `quest_stats` and used to switch off each one it could not
+  match; one import of the test character came in with all nine yes/no rewards off and every choice reward
+  at None. Rewards are permanent, so the import now only adds them: an unmatched yes/no reward or choice keeps
+  the build's own setting. Caveat: importing a different, less advanced character into a build keeps that
+  build's rewards. The +Spirit disambiguation table named 0.5's Lythara (+40); now The Blighted (1.0 Act 5,
+  +40), so a 40/70/100 total ticks it. Tests: `spec/System/TestImportTab_spec.lua` (new "keeps the build's
+  rewards…"; the quest tests start from a build with no rewards). Four older quest tests still name 0.5's
+  Seven Pillars, which the 1.0 data no longer has: they fail since the Acts 5-6 change and need 1.0 cases.
 
 ## Open, in order
 

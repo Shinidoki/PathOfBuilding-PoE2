@@ -184,8 +184,23 @@ describe("ImportTab BuildPlanner export option", function()
 end)
 
 describe("ImportTab quest reward import", function()
+	-- start from a build with no rewards, so each test sees only what the import turns on
+	local function clearRewards()
+		for _, quest in ipairs(data.questRewards) do
+			if quest.useConfig == true then
+				local var = "quest" .. quest.Description .. quest.Area .. quest.Info
+				if quest.Stat then
+					build.configTab.input[var] = false
+				else
+					build.configTab.input[var] = "None"
+				end
+			end
+		end
+	end
+
 	before_each(function()
 		newBuild()
+		clearRewards()
 	end)
 
 	local function findQuest(info)
@@ -225,7 +240,7 @@ describe("ImportTab quest reward import", function()
 		local tawhoaVar, tawhoa = findQuest("Tawhoa's Test")
 		assert.are.equals(tawhoa.Options[2], input[tawhoaVar])
 
-		assert.is_false(input[(findQuest("Lythara"))])
+		assert.is_false(input[(findQuest("The Blighted"))])
 	end)
 
 	it("sums duplicate 0.4 per-line Spirit rewards the same as the 0.5 summed total", function()
@@ -236,20 +251,20 @@ describe("ImportTab quest reward import", function()
 		})
 		assert.is_true(input[(findQuest("King In The Mists"))])
 		assert.is_true(input[(findQuest("Ignagduk"))])
-		assert.is_true(input[(findQuest("Lythara"))])
+		assert.is_true(input[(findQuest("The Blighted"))])
 	end)
 
 	it("ticks exactly one of the interchangeable +30 Spirit quests when only one is claimed", function()
 		local input = importStats({ "+30 to [Spirit|Spirit]" })
 		local king = input[(findQuest("King In The Mists"))]
 		local ignagduk = input[(findQuest("Ignagduk"))]
-		assert.is_false(input[(findQuest("Lythara"))])
+		assert.is_false(input[(findQuest("The Blighted"))])
 		assert.are.equals(1, (king and 1 or 0) + (ignagduk and 1 or 0))
 	end)
 
 	it("disambiguates Spirit total 70 to one +30 plus Lythara, not 30+30", function()
 		local input = importStats({ "+70 to [Spirit|Spirit]" })
-		assert.is_true(input[(findQuest("Lythara"))])
+		assert.is_true(input[(findQuest("The Blighted"))])
 		local king = input[(findQuest("King In The Mists"))]
 		local ignagduk = input[(findQuest("Ignagduk"))]
 		assert.are.equals(1, (king and 1 or 0) + (ignagduk and 1 or 0))
@@ -257,7 +272,7 @@ describe("ImportTab quest reward import", function()
 
 	it("disambiguates Spirit total 40 to Lythara alone, not a +30", function()
 		local input = importStats({ "+40 to [Spirit|Spirit]" })
-		assert.is_true(input[(findQuest("Lythara"))])
+		assert.is_true(input[(findQuest("The Blighted"))])
 		assert.is_false(input[(findQuest("King In The Mists"))])
 		assert.is_false(input[(findQuest("Ignagduk"))])
 	end)
@@ -296,6 +311,23 @@ describe("ImportTab quest reward import", function()
 		local input = importStats({ "45% increased Global [Armour], [Evasion] and [EnergyShield|Energy Shield]" })
 		assert.are.equals(tribal.Options[1], input[tribalVar])
 		assert.are.equals(seven.Options[3], input[sevenVar])
+	end)
+
+	it("keeps the build's rewards that the character data does not show", function()
+		local candlemass = (findQuest("Candlemass"))
+		local medallionVar, medallion = findQuest("Medallion")
+		local input = build.configTab.input
+		input[candlemass] = true
+		input[medallionVar] = medallion.Options[1]
+
+		importStats({ })
+		assert.is_true(input[candlemass])
+		assert.are.equals(medallion.Options[1], input[medallionVar])
+		assert.is_false(input[(findQuest("Beira"))])
+
+		importStats({ "+10% to [Resistances|Cold Resistance]" })
+		assert.is_true(input[(findQuest("Beira"))])
+		assert.is_true(input[candlemass])
 	end)
 
 	it("imports Boss's Faces Broken without affecting quest reward matching", function()

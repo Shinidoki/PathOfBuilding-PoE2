@@ -854,10 +854,10 @@ function ImportTabClass:ImportQuestRewardConfig(questStats)
 	local disambiguation = {
 		["+# to spirit"] = {
 			[30] = { "King In The Mists" },
-			[40] = { "Lythara" },
+			[40] = { "The Blighted" },
 			[60] = { "King In The Mists", "Ignagduk" },
-			[70] = { "King In The Mists", "Lythara" },
-			[100] = { "King In The Mists", "Ignagduk", "Lythara" },
+			[70] = { "King In The Mists", "The Blighted" },
+			[100] = { "King In The Mists", "Ignagduk", "The Blighted" },
 		},
 	}
 	local resolved = {}
@@ -891,24 +891,26 @@ function ImportTabClass:ImportQuestRewardConfig(questStats)
 		return true
 	end
 
+	-- Rewards are permanent, so a reimport only adds them: a reward the character data does not show
+	-- (the API often omits them) keeps the build's own setting instead of being switched off.
 	for _, quest in ipairs(data.questRewards) do
 		if quest.useConfig == true then
 			local var = "quest" .. quest.Description .. quest.Area .. quest.Info
 			if quest.Stat then
 				local matches = resolved[quest.Info] or matchQuest(splitLine(quest.Stat))
-				if configTab.input[var] ~= matches then
-					configTab.input[var] = matches
+				if matches and configTab.input[var] ~= true then
+					configTab.input[var] = true
 					updated = true
 				end
 			elseif quest.Options then
-				local selected = configTab.defaultState[var] or "None"
+				local selected
 				for _, option in ipairs(quest.Options) do
 					if matchQuest(splitLine(option)) then
 						selected = option
 						break
 					end
 				end
-				if configTab.input[var] ~= selected then
+				if selected and configTab.input[var] ~= selected then
 					configTab.input[var] = selected
 					updated = true
 				end
