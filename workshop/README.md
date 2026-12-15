@@ -7,14 +7,19 @@ the workshop's build status; general workshop state in its own status file.
 
 Update this file whenever the fork changes or something is learned about it. Remove items once resolved.
 
-Last updated: 2026-12-12.
+Last updated: 2026-12-15.
 
 ## Where
 
 - Repo: origin github.com/Shinidoki/PathOfBuilding-PoE2.
 - Base: upstream `dev` at `63297b1` (2026-12-11), which has the full 1.0 data export (gems, supports,
   item bases, uniques, tree) but most new skills unwired (empty `baseFlags`, unmapped stats).
-  Merged since: upstream `dev` `76a451c` (2026-12-12, merge `8ba8089`), no conflicts, numbers unchanged.
+  Merged since: upstream `dev` `76a451c` (2026-12-12, merge `8ba8089`), no conflicts, numbers unchanged;
+  upstream `dev` `3d6df1a` = release 0.26.0 (2026-12-15): one conflict (`CalcActiveSkill.lua`, `createMinionSkills`:
+  our Squire branch kept, upstream's `resolveStatSetIndex` put into the non-Squire branch). Hits, crit, accuracy
+  and the Squire panel unchanged; Bloodied Blade and Sand Scour speed now from upstream's `additionalAttackTime`
+  (our calibrations dropped, see Calibrations); Lead the Crusade's damage now applies (Open, item 4).
+  Upstream left a debug `ConPrintf("minionTypes: …")` in `CalcPerform.lua`: noise in script output, harmless.
 - Remotes: `origin` is this fork; `upstream` is PathOfBuildingCommunity/PathOfBuilding-PoE2 (push disabled).
 - Work branch: **`workshop/knight-1.0`**. Never push without asking the owner.
 - The repo is a public fork: no personal names and no local paths in its files or commit messages.
@@ -65,10 +70,10 @@ Last updated: 2026-12-12.
 | Skill / support | Wired | Checked against game |
 |---|---|---|
 | Worldcutter (Strike, Blood, Sand) | flags; 150% more per Stage after the first, config "# of Stages on release" (`worldcutterStages`, default 3); own 2.67 s attack time; Sand-Enhanced takes melee modifiers; a skill's own DoT no longer takes melee modifiers (`CalcOffence.lua`, unless `dotIsMelee`; only Blood Ground has one) | partly (gem level 13 = 11+2, Combo Finisher II, Brutality II, Concentrated Area; 2026-12-12): Strike = Blood-Enhanced hit, Strike/Sand hit ratio 6.96 exact (fork was 9.8 without melee), durations 10.56 s / 1.58 s exact. Blood Ground is an area DoT (`dotIsArea`, 2026-12-13: Concentrated Area's 30% more applies). **Re-import 2026-12-13 (L44, real weapon and tree): hit exact** (phys 743.2–1384.8, fire 21.7–37.8, Sand wall 106.7–198.8 = game 743–1385 / 22–38 / 107–199; avg 1148.4 vs 1148.7), **Blood Ground exact** (64.4/s = base × 1.24 ring × 1.30 Concentrated Area). Accuracy 1124 vs game 1125 (L44, 2026-12-13). **Open: attack time 2.469 s vs game 2.44 s** (fork: 2.666 s base / 1.08 from gloves 7%, tree 3+3, Singular Purpose −5; the game needs about +9.3%). All speed lines on tree and items parse, no weapon-set nodes, no unmapped speed stat on the gem or its supports; cause unknown; not the Squire (2.44 s in town too) and not a missing global attack speed (Seething Metal's 0.77 s matches +8%), so likely Worldcutter's own base time (2.633 s would fit). Parked |
-| Bloodied Blade Strikes | flags; calibrated speed: base attack rate ×0.5625 (`attackSpeedMultiplier` −43.75 = the gem's 90% × 0.625, i.e. use time ×1.6; a MORE −37.5 would be rounded to 0.63 by PoB) | exact (gem level 9; gem level 13 on 2026-12-13: 404–754 / 12–21, avg 625.27, 1.16 s with Rapid Attacks II and 28% inc, 1.47 s with 1% inc) |
+| Bloodied Blade Strikes | flags; speed from upstream's `additionalAttackTime` (+0.5 s on the weapon's base time; our ×0.5625 calibration dropped 2026-12-15) | exact (gem level 9; gem level 13 on 2026-12-13: 404–754 / 12–21, avg 625.27, 1.16 s with Rapid Attacks II and 28% inc, 1.47 s with 1% inc) |
 | Bloodied Blade Explosion | flags incl. melee; speed as Strikes | exact (gem level 13: 493–918 / 14–25, avg 761.25; bleeding 147.9–275.4) |
 | Charged Slash Base / Readied Spin / Projectiles | flags; Spin damage 2B − 1 per level (`spin_levels.py`) | exact (gem levels 4, 10, 13; 2026-12-13 supported and unsupported, attack times 0.67 / 1.28 / 0.77 s) |
-| Sand Scour Strike / Sand Disks | flags incl. melee for disks; speed −23% (calibrated) | exact (gem level 5) |
+| Sand Scour Strike / Sand Disks | flags incl. melee for disks; speed from upstream's `additionalAttackTime` (+0.25 s; our −23% dropped 2026-12-15) | exact (gem level 5) |
 | Earthrend (Fissures, Earthrend) | flags only | Fissures exact (gem level 10; gem level 12 with Galvanising Blades I + Lightning Attunement, 2026-12-13: 145–270 / 6–10 / 39–72, avg 284.55, 0.70 s); the "Earthrend" set has no in-game tab |
 | Buried Blade (Eruption, Charged Blades; Earthrend's 2nd skill) | flags; eruption melee + area, zap attack only (`attack_is_not_melee_override`) | exact (gem level 10; gem level 12 on 2026-12-13: Eruption 122–227 / 5–8 / 33–61 avg 239.4, zap 2–3 fire / 65–120 lightning avg 99.75) |
 | Bloodied Blade bleeding (Explosion) | upstream 1.0 bleed: 30% of the hit per second, 8 s on monsters | exact range 105.9–197.4 |
@@ -116,9 +121,11 @@ From in-game tooltips 2026-12-12 (character L28, Ritual Sword 1.20 APS, 13% incr
 targets in the workshop's tooltip notes). Recheck with a
 second data point (other level, weapon or attack speed): if a calibration is really a fixed time or an
 additive increase, the multiplier will drift.
-- Bloodied Blade: 1.30 s per use in game, data gives 0.82 s → `Speed MORE -37`. Both sets. **Recalibrated 2026-12-13** from two points on the L44 character (1.16 s at 28% inc, 1.47 s at 1% inc): a constant ×0.625 fits both (a fixed 0.12 s turn time does not: it predicts 1.44 s); the 2026-12-12 point gives 1.31 s with it (13% inc as noted; 14% would give 1.30).
-- Sand Scour: 0.96 s in game, data 0.74 s → `Speed MORE -23`. Both sets. Both are "Channelled…"
-  skills with `active_skill_override_turn_duration_ms 120`; poe2db shows no speed stat for either.
+- Bloodied Blade and Sand Scour speed: **resolved 2026-12-15** by upstream 0.26.0 (#2812): the skills add a fixed
+  time to the weapon's base attack time (Bloodied Blade 0.5 s, Sand Scour 0.25 s), then speed modifiers apply.
+  Without our calibrations it gives Bloodied Blade 1.311 s (L28 point, game 1.30), 1.157 s (L44, game 1.16; at 1% inc
+  this is 1.47 s = game) and Sand Scour 0.959 s (game 0.96). Our constant multipliers fitted these points but drift
+  with weapon speed: on the L77 character (faster sword) upstream gives 1.183 s / 1.026 s where ours gave 1.127 / 0.994 s.
 - Charged Slash Readied Spin: 19% above Base in game, both 124% of base in data → `Damage MORE 19`. **Replaced 2026-12-13:** the Spin hits with **2B − 1** where Base hits with B (B = the gem's Attack Damage % of base, equal for both sets in the data), i.e. its bonus over 100% counts twice. Fits gem level 4 (game Spin/Base 267.23/319.2 = 0.837; fork 267.2/319.2), 10 (1.191 on 12-12; fork 1.194) and 13 (698.25/534.45 unsupported, 1160.25/888.3 supported; fork 698.2 and 1160.2, 905.0 DPS = game 905). Written into the set's level table by `workshop/spin_levels.py` (re-run after a skill re-export; the .txt has no level table). Not the supports and not Ready Stance (both ruled out by tooltips).
 - Bloodied Blade: **one hit per use.** The tooltip's DPS is average hit × attacks per second, and the
   data's only extra hit is "additional main hand Hit while Dual Wielding". (`0a7eb3a` had 2 hits.)
@@ -196,10 +203,10 @@ additive increase, the multiplier will drift.
    0.25.0 (on the fork they step aside, server `2f97ee2`). Delete them with their tests once no build needs
    the sword skills on 0.25.0.
 3. When upstream PoB wires these skills: merge, compare with our numbers, drop our versions.
-4. Lead the Crusade (Knight, node 52121) gives no damage: its first line, "Skills which require Glory generate
-   3 Glory every 2 seconds", does not parse, and the tree parser's line-joining then swallows "15% more Damage
-   while a single Rare or Unique enemy is in your Presence" (ModCache 9949-9953). Fix: parse the Glory line
-   (a no-op mod is enough). Found 2026-12-13 on the L90 endgame plan; there it is +15.5% Worldcutter as a custom mod.
+4. Lead the Crusade (Knight, node 52121): **damage resolved 2026-12-15** by upstream (#2806): with config
+   "# of nearby Rare or Unique Enemies" = 1 (`multiplierNearbyRareOrUniqueEnemies`) the L90 endgame plan's Worldcutter
+   goes 83,677 → 96,657 (+15.5%, as our custom mod). Its "15% less Damage taken" line does not move TotalEHP: not checked
+   whether it applies. The Glory line still does not parse.
 5. Squire gear that acts on "Allies in your Presence" (Leer Cast's 50% increased damage, an ally sceptre's added
    damage and resistances) does not reach the player: no change with the item in the Squire's item set
    (2026-12-13). In game, Lochtonial Caress's charge sharing from the Squire does reach the player. Model the Squire's

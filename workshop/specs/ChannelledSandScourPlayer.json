@@ -1,1 +1,8 @@
-{"flags": ["attack", "melee", "area"], "baseMods": ["mod(\"Speed\", \"MORE\", -23, ModFlag.Attack)"], "note": "Calibrated: in-game 0.96 s at gem level 5, data gives 0.74 s; cause unknown (channelled skill, like Bloodied Blade)."}
+{
+ "flags": [
+  "attack",
+  "melee",
+  "area"
+ ],
+ "note": "Speed: upstream's additionalAttackTime (+0.25 s) matches the in-game 0.96 s at gem level 5; the earlier calibration was dropped."
+}

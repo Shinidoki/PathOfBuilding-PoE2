@@ -23219,9 +23219,6 @@ skills["ChannelledBloodiedBladePlayer"] = {
 				melee = true,
 				area = true,
 			},
-			baseMods = {
-				skill("attackSpeedMultiplier", -43.75),
-			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 120 },
 				{ "melee_range_+", 8 },
@@ -23286,9 +23283,6 @@ skills["ChannelledBloodiedBladePlayer"] = {
 				attack = true,
 				melee = true,
 				area = true,
-			},
-			baseMods = {
-				skill("attackSpeedMultiplier", -43.75),
 			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 120 },
@@ -27044,9 +27038,6 @@ skills["ChannelledSandScourPlayer"] = {
 				melee = true,
 				area = true,
 			},
-			baseMods = {
-				mod("Speed", "MORE", -23, ModFlag.Attack),
-			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 120 },
 				{ "melee_range_+", 19 },
@@ -27112,9 +27103,6 @@ skills["ChannelledSandScourPlayer"] = {
 				attack = true,
 				melee = true,
 				area = true,
-			},
-			baseMods = {
-				mod("Speed", "MORE", -23, ModFlag.Attack),
 			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 120 },

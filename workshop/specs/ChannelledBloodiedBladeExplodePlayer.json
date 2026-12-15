@@ -4,8 +4,5 @@
   "melee",
   "area"
  ],
- "baseMods": [
-  "skill(\"attackSpeedMultiplier\", -43.75)"
- ],
- "note": "Speed as the Strikes set. Melee: the in-game Explosion tab (2026-12-12, gem level 9) is 363-676, avg 548.07 = 125%/109% of the Strikes, so it takes the same melee modifiers."
+ "note": "Speed as the Strikes set (upstream additionalAttackTime). Melee: the in-game Explosion tab (2026-12-12, gem level 9) is 363-676, avg 548.07 = 125%/109% of the Strikes, so it takes the same melee modifiers."
 }

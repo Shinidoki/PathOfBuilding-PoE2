@@ -1,3 +1,8 @@
-{"flags": ["attack", "melee", "area"],
- "baseMods": ["skill(\"attackSpeedMultiplier\", -43.75)"],
- "note": "Calibrated to the in-game tooltip (2026-12-12, gem level 9, Ritual Sword 1.20 APS, 13% increased attack speed): 1.30 s per use, data gives 0.82 s; cause unknown (channelled skill, active_skill_override_turn_duration_ms 120). One hit per use: the tooltip's DPS is average hit x attacks per second; the 'two Strikes' are not a second hit in the data (only 'additional main hand hit while dual wielding')."}
+{
+ "flags": [
+  "attack",
+  "melee",
+  "area"
+ ],
+ "note": "Speed: upstream's additionalAttackTime (+0.5 s on the weapon's base time, then speed modifiers) matches the in-game tooltips (1.30 s at gem level 9; 1.16 s and 1.47 s at gem level 13), so the earlier calibration was dropped. One hit per use: the tooltip's DPS is average hit x attacks per second; the 'two Strikes' are not a second hit in the data (only 'additional main hand hit while dual wielding')."
+}

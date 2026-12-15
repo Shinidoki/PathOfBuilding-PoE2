@@ -1384,11 +1384,9 @@ statMap = {
 #skill ChannelledBloodiedBladePlayer
 #set ChannelledBloodiedBladePlayer
 #flags attack melee area
-#baseMod skill("attackSpeedMultiplier", -43.75)
 #mods
 #set ChannelledBloodiedBladeExplodePlayer
 #flags attack melee area
-#baseMod skill("attackSpeedMultiplier", -43.75)
 #mods
 #skillEnd
 
@@ -1573,11 +1571,9 @@ statMap = {
 #skill ChannelledSandScourPlayer
 #set ChannelledSandScourPlayer
 #flags attack melee area
-#baseMod mod("Speed", "MORE", -23, ModFlag.Attack)
 #mods
 #set ChannelledSandScourSandSlashPlayer
 #flags attack melee area
-#baseMod mod("Speed", "MORE", -23, ModFlag.Attack)
 #mods
 #skillEnd
 
