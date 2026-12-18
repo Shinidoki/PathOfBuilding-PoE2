@@ -7,7 +7,7 @@ the workshop's build status; general workshop state in its own status file.
 
 Update this file whenever the fork changes or something is learned about it. Remove items once resolved.
 
-Last updated: 2026-12-15.
+Last updated: 2026-12-18.
 
 ## Where
 
@@ -20,6 +20,11 @@ Last updated: 2026-12-15.
   and the Squire panel unchanged; Bloodied Blade and Sand Scour speed now from upstream's `additionalAttackTime`
   (our calibrations dropped, see Calibrations); Lead the Crusade's damage now applies (Open, item 4).
   Upstream left a debug `ConPrintf("minionTypes: …")` in `CalcPerform.lua`: noise in script output, harmless.
+  Upstream `dev` `1871953` (2026-12-18, merge `239125d`): upstream now infers `baseFlags` from skill data (#2750,
+  `#flags auto` in the `.txt`). Conflicts only in our wired sets' flags (act_str, other, sup_dex): ours kept, with our
+  statMaps and baseMods. All tooltips of the test character and two endgame plans and the Squire panel unchanged,
+  except the item-granted Sword Slash, which now gets upstream's inferred attack/melee/area flags (melee modifiers
+  apply: +29% hit on the test character). Upstream also added AGENTS.md/CLAUDE.md (its contribution rules).
 - Remotes: `origin` is this fork; `upstream` is PathOfBuildingCommunity/PathOfBuilding-PoE2 (push disabled).
 - Work branch: **`workshop/knight-1.0`**. Never push without asking the owner.
 - The repo is a public fork: no personal names and no local paths in its files or commit messages.
@@ -110,7 +115,7 @@ Last updated: 2026-12-15.
 | Dread Banner (spirit) | planted aura: + max elemental resistances (gem 13: +4) | no. Its ailment-threshold line not mapped |
 | Charge Regulation, Leylines (spirit), Overwhelming Presence (spirit) | crit with a Power Charge; more damage on a Leyline (config); enemy stun and ailment threshold (aura debuff) | no |
 | Still unmapped | `workshop/unmapped-1.0.md` lists every support and spirit gem with unmapped stats and their in-game text (generated; 432 gems, 202 with a damage or defence line, mostly mechanics PoB lacks: Glory, Combo, kills, aftershocks, Pin build-up, Remnants, Jagged Ground, sand-disk-only bonuses) | |
-| Not wired: Gladiator's Prowess (dual wield only), Blood Rage (no damage; Rage → Frenzy Charges, set charges in config), Arcane Parry, the item-granted sword skills (tier 0), supports Cleaving/Defensive Stance, Compound Fracture, Bloodthirst, Wind Blades, Sharpened Blades, Frenzied Slicing, Quench, Vampirism (Subjugation is mapped upstream in its own statMap) | | |
+| Not wired: Gladiator's Prowess (dual wield only), Blood Rage (no damage; Rage → Frenzy Charges, set charges in config), Arcane Parry, the item-granted sword skills (tier 0; Sword Slash has upstream's inferred flags since 2026-12-18), supports Cleaving/Defensive Stance, Compound Fracture, Bloodthirst, Wind Blades, Sharpened Blades, Frenzied Slicing, Quench, Vampirism (Subjugation is mapped upstream in its own statMap) | | |
 | War Banner (planted) | upstream maps 25% more attack damage and accuracy; the fork adds the aura's 25% increased attack speed (`base_skill_buff_banner_attack_speed_+%_to_apply`, `SkillStatMap.lua`, 2026-12-12) | no |
 | Summon Squire (`SquireCompanionPlayer`) | minion `SquireCompanion` (poe2db, workshop entry), own item set, all 10 slots; gems socketed with it become its skills (`minionSkillsFromSocketedGems`, CalcSetup → `createMinionSkills`) at gem level + the Squire's own gear's gem levels (not yours: 2026-12-13); stats: +6 all attributes per level, +25/+50 per socketed gem, 80% less damage taken, +30% elemental res, level − 1, 20% more per skill used (config, 0 allowed); 20% life regen from the panel | defences, attributes, level exact; Engage 33–68 avg 54.54 exact (L27, gem 8, 0 skills used) |
 | Intimidate Shockwave | flags attack, melee, area (2026-12-12) | player side exact: 117–218 phys + 9–16 fire, avg 189.9, 0.74 s (the older 113–211 was a stale read). The **Squire panel shows the same player-side values** for the Squire's Intimidate (your crit, accuracy, Armour Break, your sword's fire), while the fork computes the Squire's shockwave with its own weapon (23–47). Open: does the Squire's Intimidate empower *your* attacks? |
@@ -203,6 +208,13 @@ additive increase, the multiplier will drift.
    0.25.0 (on the fork they step aside, server `2f97ee2`). Delete them with their tests once no build needs
    the sword skills on 0.25.0.
 3. When upstream PoB wires these skills: merge, compare with our numbers, drop our versions.
+   Upstream's inferred flags (#2750) differ from ours on: `duration` added on Blade Conduit, Blade Plunge Sand
+   Disks, the Buried Blade sets (Earthrend's, Rain of Steel's, Blade Eruption's: Eruption and Charged Blades), Cyclone
+   Sand-Enhanced, Perforate Sand Disks, Sand Scour Sand Disks, Sandblast, Seething Metal; `hit = false` on Blade Plunge
+   Blood Ground and Worldcutter Blood-Enhanced; `melee` on Blade Plunge Lightning Bolts and Blood Ground; `area` on
+   Skewer (ours lacks it); `area` dropped on Blade Conduit, Earthrend (the Earthrend set) and Eviscerate. Worldcutter
+   Strike gets `channelRelease` (attack time from `minChannelTime`, `CalcOffence.lua`): a lead for its open 2.469 s vs
+   2.44 s attack time. Test each against tooltips before adopting.
 4. Lead the Crusade (Knight, node 52121): **damage resolved 2026-12-15** by upstream (#2806): with config
    "# of nearby Rare or Unique Enemies" = 1 (`multiplierNearbyRareOrUniqueEnemies`) the L90 endgame plan's Worldcutter
    goes 83,677 → 96,657 (+15.5%, as our custom mod). Its "15% less Damage taken" line does not move TotalEHP: not checked
