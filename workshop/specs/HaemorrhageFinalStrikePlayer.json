@@ -1,8 +1,6 @@
 {
  "flags": [
-  "attack",
-  "melee",
-  "area"
+  "auto"
  ],
  "note": "Final Strike: 25% less attack speed (mapped upstream). From Ready Stance it is used at once. Rupture (400%) not modelled."
 }

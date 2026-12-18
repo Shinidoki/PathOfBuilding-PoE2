@@ -1,8 +1,6 @@
 {
  "flags": [
-  "attack",
-  "melee",
-  "area"
+  "auto"
  ],
  "note": "Impaling Blade II: as I, plus Impale (not modelled)."
 }

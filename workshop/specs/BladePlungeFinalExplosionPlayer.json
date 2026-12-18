@@ -1,8 +1,6 @@
 {
  "flags": [
-  "attack",
-  "melee",
-  "area"
+  "auto"
  ],
  "statMap": {
   "plunging_blade_damage_+%_final_at_max_charge": [

@@ -1,7 +1,7 @@
 {
  "skill": "TriggeredBladePillarOnHitPlayer",
  "flags": [
-  "attack"
+  "auto"
  ],
  "note": "Blade Eruption's Charged Blades: same as Earthrend's zap."
 }

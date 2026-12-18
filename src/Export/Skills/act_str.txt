@@ -1327,16 +1327,16 @@ statMap = {
 
 #skill BladeConduitPlayer
 #set BladeConduitPlayer
-#flags attack area
+#flags auto
 #mods
 #skillEnd
 
 #skill BladePlungePlayer
 #set BladePlungePlayer
-#flags attack melee area
+#flags auto
 #mods
 #set BladePlungeFinalExplosionPlayer
-#flags attack melee area
+#flags auto
 statMap = {
 	["plunging_blade_damage_+%_final_at_max_charge"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "BladePlungePrimed" }),
@@ -1350,17 +1350,17 @@ statMap = {
 #flags attack area duration
 #mods
 #set BladePlungeSandDisksPlayer
-#flags attack melee area
+#flags auto
 #baseMod skill("showAverage", true)
 #mods
 #skillEnd
 
 #skill TriggeredBladePillarPlayer
 #set TriggeredBladePillarPlayer
-#flags attack melee area
+#flags auto
 #mods
 #set TriggeredBladePillarZapPlayer
-#flags attack
+#flags auto
 #mods
 #skillEnd
 
@@ -1384,10 +1384,10 @@ statMap = {
 
 #skill ChannelledBloodiedBladePlayer
 #set ChannelledBloodiedBladePlayer
-#flags attack melee area
+#flags auto
 #mods
 #set ChannelledBloodiedBladeExplodePlayer
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
@@ -1399,36 +1399,36 @@ statMap = {
 
 #skill ChargedSlashPlayer
 #set ChargedSlashPlayer
-#flags attack melee area
+#flags auto
 #mods
 #set ChargedSlashReadyStancePlayer
-#flags attack melee area
+#flags auto
 #mods
 #set ChargedSlashReadyStanceBeamPlayer
-#flags attack projectile
+#flags auto
 #mods
 #skillEnd
 
 #skill CyclonePlayer
 #set CyclonePlayer
-#flags attack melee area
+#flags auto
 #mods
 #set CycloneSandPlayer
-#flags attack melee area
+#flags auto
 #baseMod skill("showAverage", true)
 #mods
 #set CycloneBloodPlayer
-#flags attack melee area
+#flags auto
 #baseMod skill("showAverage", true)
 #mods
 #skillEnd
 
 #skill EarthrendPlayer
 #set EarthrendPlayer
-#flags attack melee area
+#flags auto
 #mods
 #set EarthrendReadiedPlayer
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
@@ -1440,16 +1440,16 @@ statMap = {
 
 #skill EngagePlayer
 #set EngagePlayer
-#flags attack melee area
+#flags auto
 #mods
 #set EngageShockwavePlayer
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #skill EvisceratePlayer
 #set EvisceratePlayer
-#flags attack melee area
+#flags auto
 #baseMod skill("showAverage", true)
 #mods
 #skillEnd
@@ -1486,13 +1486,13 @@ statMap = {
 
 #skill HaemorrhagePlayer
 #set HaemorrhagePlayer
-#flags attack melee area
+#flags auto
 #mods
 #set HaemorrhageFinalStrikePlayer
-#flags attack melee area
+#flags auto
 #mods
 #set HaemorrhageExplodePlayer
-#flags attack melee area
+#flags auto
 #baseMod mod("Damage", "MORE", -100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Bleeding", neg = true })
 #baseMod skill("showAverage", true)
 #mods
@@ -1506,7 +1506,7 @@ statMap = {
 
 #skill TriggeredIntimidateShockwavePlayer
 #set TriggeredIntimidateShockwavePlayer
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
@@ -1527,10 +1527,10 @@ statMap = {
 
 #skill PerforatePlayer
 #set PerforatePlayer
-#flags attack melee area
+#flags auto
 #mods
 #set PerforateFinalStrikeDrillPlayer
-#flags attack melee area
+#flags auto
 statMap = {
 	["perforate_area_of_effect_+%_final_with_two_handed_weapon"] = {
 		mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Condition", var = "UsingTwoHandedWeapon" }),
@@ -1539,42 +1539,42 @@ statMap = {
 #baseMod skill("showAverage", true)
 #mods
 #set PerforateFinalStrikeBloodSlashPlayer
-#flags attack melee area
+#flags auto
 #baseMod skill("showAverage", true)
 #mods
 #set PerforateFinalStrikeMiniSandPlayer
-#flags attack melee area
+#flags auto
 #baseMod skill("showAverage", true)
 #mods
 #skillEnd
 
 #skill RainOfSteelPlayer
 #set RainOfSteelPlayer
-#flags attack projectile area
+#flags auto
 #mods
 #skillEnd
 
 #skill TriggeredBladePillarPlayerHighLimit
 #set TriggeredBladePillarPlayerHighLimit
-#flags attack melee area
+#flags auto
 #mods
 #set TriggeredBladePillarZapPlayer
-#flags attack
+#flags auto
 #mods
 #skillEnd
 
 #skill RendingDashPlayer
 #set RendingDashPlayer
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
 #skill ChannelledSandScourPlayer
 #set ChannelledSandScourPlayer
-#flags attack melee area
+#flags auto
 #mods
 #set ChannelledSandScourSandSlashPlayer
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
@@ -1583,7 +1583,7 @@ statMap = {
 #flags auto
 #mods
 #set SandblastSandDiskPlayer
-#flags attack melee area
+#flags auto
 statMap = {
 	["sand_disk_hit_frequency_ms"] = {
 		skill("hitTimeOverride", nil),
@@ -1601,7 +1601,7 @@ statMap = {
 
 #skill SeethingMetalProjectilePlayer
 #set SeethingMetalProjectilePlayer
-#flags attack projectile area
+#flags auto
 #baseMod skill("showAverage", true)
 #mods
 #skillEnd
@@ -1621,14 +1621,14 @@ statMap = {
 #noGem
 #skill ChargedArcBoltsPlayer
 #set ChargedArcBoltsPlayer
-#flags attack projectile
+#flags auto
 #baseMod skill("showAverage", true)
 #mods
 #skillEnd
 
 #skill SkewerPlayer
 #set SkewerPlayer
-#flags attack melee
+#flags auto
 #mods
 #skillEnd
 
@@ -1640,14 +1640,14 @@ statMap = {
 
 #skill SlicingWindsShockwavePlayer
 #set SlicingWindsShockwavePlayer
-#flags attack area
+#flags auto
 #baseMod skill("showAverage", true)
 #mods
 #skillEnd
 
 #skill WorldcutterPlayer
 #set WorldcutterPlayer
-#flags attack melee area
+#flags auto
 statMap = {
 	["world_cutter_damage_+%_final_per_additional_stage"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst", limit = 2 }),
@@ -1664,7 +1664,7 @@ statMap = {
 #baseMod skill("dotIsArea", true)
 #mods
 #set WorldcutterSandPlayer
-#flags attack melee area duration
+#flags auto -channelRelease
 statMap = {
 	["world_cutter_damage_+%_final_per_additional_stage"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst", limit = 2 }),

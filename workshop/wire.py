@@ -4,7 +4,7 @@ PoB generates Data/Skills/*.lua from Export/Skills/*.txt with the game files, wh
 so we write the same change into both: the .txt keeps the source of truth for upstream merges, the
 .lua is what PoB runs. Usage (from the fork root):
   python -I workshop/wire.py <file stem, e.g. act_str> <set id, e.g. WorldcutterPlayer> <spec.json>
-spec.json: {"flags": ["attack", "melee"], "baseMods": ["skill(\"dpsMultiplier\", 2)"],
+spec.json: {"flags": ["attack", "melee"] or ["auto", "-channelRelease"] (keep upstream's inferred flags), "baseMods": ["skill(\"dpsMultiplier\", 2)"],
             "statMap": {"stat_id": ["mod(...)", ...]}, "skill": "<skill id>"}
 "skill" (optional) picks the skill when several skills share the set id (Buried Blade's zap set).
 Re-running with the same spec is a no-op; a different spec replaces the earlier one.
@@ -76,7 +76,11 @@ def patch_lua(stem: str, set_id: str, spec: dict) -> None:
     head = body[k:end]
     # drop any earlier statMap/baseFlags/baseMods of this set, keep label and effectiveness lines
     keep = re.split(r"\t\t\t(?:statMap|baseFlags|baseMods) = \{", head)[0]
-    body = body[:k] + keep + lua_fields(spec) + body[end:]
+    fields = lua_fields(spec)
+    if spec.get("flags", [""])[0] == "auto":  # keep the flags upstream's exporter inferred (#flags auto ...)
+        inferred = re.search(r"\t\t\tbaseFlags = \{\n.*?\t\t\t\},\n", head, re.S).group(0)
+        fields = re.sub(r"\t\t\tbaseFlags = \{\n.*?\t\t\t\},\n", lambda _: inferred, fields, flags=re.S)
+    body = body[:k] + keep + fields + body[end:]
     p.write_text(t[:i] + body + t[j:], encoding="utf-8", newline="\r\n")
 
 

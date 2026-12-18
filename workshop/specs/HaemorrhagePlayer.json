@@ -1,8 +1,6 @@
 {
  "flags": [
-  "attack",
-  "melee",
-  "area"
+  "auto"
  ],
  "note": "1.0 workshop (not checked in game). Normal Strikes. Ruptured bleeding (200% of the hit's physical damage, poe2db: 'Bleeding damage dealt more quickly') is not modelled."
 }

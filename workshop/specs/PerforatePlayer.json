@@ -1,8 +1,6 @@
 {
  "flags": [
-  "attack",
-  "melee",
-  "area"
+  "auto"
  ],
  "note": "Three stabs; from Ready Stance the Final Strike (Drill) comes at once."
 }

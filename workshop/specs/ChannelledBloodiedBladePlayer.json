@@ -1,8 +1,6 @@
 {
  "flags": [
-  "attack",
-  "melee",
-  "area"
+  "auto"
  ],
  "note": "Speed: upstream's additionalAttackTime (+0.5 s on the weapon's base time, then speed modifiers) matches the in-game tooltips (1.30 s at gem level 9; 1.16 s and 1.47 s at gem level 13), so the earlier calibration was dropped. One hit per use: the tooltip's DPS is average hit x attacks per second; the 'two Strikes' are not a second hit in the data (only 'additional main hand hit while dual wielding')."
 }

@@ -1,7 +1,6 @@
 {
  "flags": [
-  "attack",
-  "area"
+  "auto"
  ],
  "baseMods": [
   "skill(\"showAverage\", true)"

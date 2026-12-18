@@ -1,8 +1,6 @@
 {
  "flags": [
-  "attack",
-  "melee",
-  "area"
+  "auto"
  ],
  "note": "Channelled spin. Needs a two-handed weapon (RequiresBothHands)."
 }

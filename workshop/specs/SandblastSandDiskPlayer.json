@@ -1,8 +1,6 @@
 {
  "flags": [
-  "attack",
-  "melee",
-  "area"
+  "auto"
  ],
  "baseMods": [],
  "note": "Sand Disk attached to you, a hit every 0.15 s (hitTimeOverride) for 10 s; needs 100 Glory (1 per attack hit, half from uniques). DPS is while the disk is up; uptime depends on Glory (not modelled).",

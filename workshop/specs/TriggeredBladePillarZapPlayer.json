@@ -1,2 +1,1 @@
-{"flags": ["attack"],
- "note": "Charged Blades: a blade charged by a chaining lightning beam (Charged Slash's Ready Stance projectiles) fires 3 beams every 0.8 s for 4 s (base_secondary_skill_effect_duration). attack_is_not_melee_override, no is_area_damage, 100% physical to lightning. Per-hit values; the rate is not the attack rate. Not yet checked against a tooltip."}
+{"flags": ["auto"], "note": "Charged Blades: a blade charged by a chaining lightning beam (Charged Slash's Ready Stance projectiles) fires 3 beams every 0.8 s for 4 s (base_secondary_skill_effect_duration). attack_is_not_melee_override, no is_area_damage, 100% physical to lightning. Per-hit values; the rate is not the attack rate. Not yet checked against a tooltip."}

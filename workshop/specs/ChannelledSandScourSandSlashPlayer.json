@@ -1,8 +1,6 @@
 {
  "flags": [
-  "attack",
-  "melee",
-  "area"
+  "auto"
  ],
  "note": "Disks take melee modifiers: in-game disk/strike ratio 0.33 = 28%/85% (gem level 5)."
 }

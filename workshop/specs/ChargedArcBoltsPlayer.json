@@ -1,7 +1,6 @@
 {
  "flags": [
-  "attack",
-  "projectile"
+  "auto"
  ],
  "baseMods": [
   "skill(\"showAverage\", true)"

@@ -1,2 +1,1 @@
-{"flags": ["attack", "melee", "area"],
- "note": "Buried Blade eruption: skill types Melee and AttackInPlace, is_area_damage. One per Earthrend use at the fissure's end (from Ready Stance, a series along the fissure; count not in the data). Not yet checked against a tooltip."}
+{"flags": ["auto"], "note": "Buried Blade eruption: skill types Melee and AttackInPlace, is_area_damage. One per Earthrend use at the fissure's end (from Ready Stance, a series along the fissure; count not in the data). Not yet checked against a tooltip."}

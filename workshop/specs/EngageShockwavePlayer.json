@@ -1,2 +1,1 @@
-{"flags": ["attack", "melee", "area"],
- "note": "Engage Explosion. Melee: without it the fork gave 216-402 against the in-game skill-panel tab 290-539 (2026-12-12, gem level 8 = 6+2), the gap being exactly the character's 80% increased Melee Damage."}
+{"flags": ["auto"], "note": "Engage Explosion. Melee: without it the fork gave 216-402 against the in-game skill-panel tab 290-539 (2026-12-12, gem level 8 = 6+2), the gap being exactly the character's 80% increased Melee Damage."}

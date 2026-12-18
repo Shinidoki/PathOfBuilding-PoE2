@@ -2003,7 +2003,7 @@ skills["ThornsPlayer"] = {
 
 #skill HonourboundBladeShockwavePlayer
 #set HonourboundBladeShockwavePlayer
-#flags attack melee area
+#flags auto
 #mods
 #skillEnd
 
@@ -2454,7 +2454,7 @@ minionUses = {
 	["Belt"] = true,
 },
 #set SquireCompanionPlayer
-#flags minion
+#flags auto
 statMap = {
 	["additional_all_attributes"] = {
 		mod("MinionModifier", "LIST", { mod = mod("Str", "BASE", nil) }),

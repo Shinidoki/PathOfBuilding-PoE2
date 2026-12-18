@@ -42,6 +42,7 @@ Last updated: 2026-12-18.
 
 - **Wire a stat set:** write `workshop/specs/<set id>.json` (`flags`, `statMap`, `baseMods`, `note`),
   then `python -I workshop/wire.py <file stem, e.g. act_str> <set id> workshop/specs/<set id>.json`
+  (`"flags": ["auto"]`, or `["auto", "-channelRelease"]` etc., keeps upstream's inferred flags)
   from the fork root. It writes both `src/Export/Skills/<stem>.txt` (source of truth for upstream
   merges) and the generated `src/Data/Skills/<stem>.lua`, keeping CRLF. Set ids: `#set` lines in the
   `.txt`. When several skills share a set id (Buried Blade's zap set), add `"skill": "<skill id>"` to the
@@ -208,14 +209,13 @@ additive increase, the multiplier will drift.
    0.25.0 (on the fork they step aside, server `2f97ee2`). Delete them with their tests once no build needs
    the sword skills on 0.25.0.
 3. When upstream PoB wires these skills: merge, compare with our numbers, drop our versions.
-   Upstream's inferred flags (#2750) differ from ours on: `duration` added on Blade Conduit, Blade Plunge Sand
-   Disks, the Buried Blade sets (Earthrend's, Rain of Steel's, Blade Eruption's: Eruption and Charged Blades), Cyclone
-   Sand-Enhanced, Perforate Sand Disks, Sand Scour Sand Disks, Sandblast, Seething Metal; `hit = false` on Blade Plunge
-   Blood Ground and Worldcutter Blood-Enhanced; `melee` on Blade Plunge Lightning Bolts and Blood Ground; `area` on
-   Skewer (ours lacks it); `area` dropped on Blade Conduit, Earthrend (the Earthrend set) and Eviscerate. Worldcutter
-   Strike gets `channelRelease`: **no effect** (probe 2026-12-18, test character and L90 plan: time and hits identical);
-   in `CalcOffence.lua` it only acts through `hitTimeMultiplier`, which Worldcutter lacks, so it is no lead for the
-   2.469 s vs 2.44 s gap. Test the others against tooltips before adopting.
+   **Upstream's inferred flags adopted 2026-12-18** (#2750, `#flags auto`): a probe build (the test character plus
+   one group per wired gem, 71 stat sets) gave identical numbers with upstream's flags on every set but three, so
+   those 47 sets now use upstream's flags (specs say `"flags": ["auto"]`; our statMaps and baseMods stay). Kept
+   ours on the three that differ, none checked in game: **Worldcutter Blood-Enhanced** (upstream `hit = false` drops
+   the hit; in game Blood-Enhanced shows the Strike hit), **Blade Plunge Blood Ground** (upstream `hit = false`: DoT
+   only, our version also shows a hit; upstream may be right) and **Blade Plunge Lightning Bolts** (upstream adds
+   `melee`, +30% hit on the test character). Worldcutter Strike's `channelRelease` changes nothing (probe).
 4. Lead the Crusade (Knight, node 52121): **damage resolved 2026-12-15** by upstream (#2806): with config
    "# of nearby Rare or Unique Enemies" = 1 (`multiplierNearbyRareOrUniqueEnemies`) the L90 endgame plan's Worldcutter
    goes 83,677 → 96,657 (+15.5%, as our custom mod). Its "15% less Damage taken" line does not move TotalEHP: not checked

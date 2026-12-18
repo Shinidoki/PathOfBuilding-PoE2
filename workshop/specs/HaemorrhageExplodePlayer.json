@@ -1,8 +1,6 @@
 {
  "flags": [
-  "attack",
-  "melee",
-  "area"
+  "auto"
  ],
  "baseMods": [
   "mod(\"Damage\", \"MORE\", -100, 0, 0, { type = \"ActorCondition\", actor = \"enemy\", var = \"Bleeding\", neg = true })",

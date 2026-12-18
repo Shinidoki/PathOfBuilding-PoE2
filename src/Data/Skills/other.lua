@@ -28105,9 +28105,9 @@ skills["HonourboundBladeShockwavePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "honourbound_blade_shockwave",
 			baseFlags = {
-				attack = true,
-				melee = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 50 },
@@ -37142,7 +37142,7 @@ skills["SquireCompanionPlayer"] = {
 				},
 			},
 			baseFlags = {
-				minion = true,
+				minion = true, -- Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
