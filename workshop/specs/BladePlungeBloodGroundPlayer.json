@@ -1,8 +1,6 @@
 {
  "flags": [
-  "attack",
-  "area",
-  "duration"
+  "auto"
  ],
  "note": "Blood Ground from Blood Stance; skill DoT (no melee modifiers, as Worldcutter's Blood Ground)."
 }

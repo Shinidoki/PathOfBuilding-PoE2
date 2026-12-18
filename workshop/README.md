@@ -96,7 +96,7 @@ Last updated: 2026-12-18.
 | Perforate (Strikes, Drill, Blood Waves, Sand Disks) | attack, melee, area; Drill: +100% more area with a two-handed weapon; Drill, Blood Waves, Sand Disks per hit | no. Drill hit count per use unknown (a hit every 0.15 s over 3.2 m); hidden "150% more / 15% less attack speed" lines of the Final Strike not applied |
 | Rending Dash | attack, melee, area; cooldown from the data | no. Wind Blade activation, Blood Loss consumption, Frenzy Charges on kill not modelled |
 | Echoing Strikes | config "# of afterimages hitting the target" (`echoingStrikesAfterimages`): Strike skills deal 100% more per afterimage. Burst for the next Strike only | no. Data: 1 afterimage + 1 per Frenzy Charge consumed, afterimage damage +0% final (poe2db agrees on the count). Whether they hit the same target is unknown |
-| Blade Plunge (Plunge, Explosion, Lightning Bolts, Blood Ground, Sand Disks) | attack, melee, area (Bolts: attack, area; Blood Ground: skill DoT); Explosion 150% more behind config "Buried Blades primed?" (`conditionBladePlungePrimed`) | no. Its Buried Blades reuse Earthrend's wired `TriggeredBladePillarPlayer` |
+| Blade Plunge (Plunge, Explosion, Lightning Bolts, Blood Ground, Sand Disks) | attack, melee, area; Bolts and Blood Ground use upstream's flags since 2026-12-18 (Bolts melee; Blood Ground DoT only, `hit = false`); Explosion 150% more behind config "Buried Blades primed?" (`conditionBladePlungePrimed`) | no. Its Buried Blades reuse Earthrend's wired `TriggeredBladePillarPlayer` |
 | Cyclone (Cyclone, Sand-Enhanced, Blood-Enhanced) | attack, melee, area; stance sets per hit | no |
 | Slicing Winds (Wind Wave) | attack, area (not melee), per hit | no. Buff's added physical damage not mapped (level values 1–4 look too small: unclear scaling) |
 | Blade Conduit | attack, area (no Melee skill type) | no |
@@ -211,11 +211,11 @@ additive increase, the multiplier will drift.
 3. When upstream PoB wires these skills: merge, compare with our numbers, drop our versions.
    **Upstream's inferred flags adopted 2026-12-18** (#2750, `#flags auto`): a probe build (the test character plus
    one group per wired gem, 71 stat sets) gave identical numbers with upstream's flags on every set but three, so
-   those 47 sets now use upstream's flags (specs say `"flags": ["auto"]`; our statMaps and baseMods stay). Kept
-   ours on the three that differ: **Worldcutter Blood-Enhanced** (upstream `hit = false` drops the hit; in game
-   Blood-Enhanced shows the Strike hit, so ours is right), and, neither checked in game, **Blade Plunge Blood Ground** (upstream `hit = false`: DoT
-   only, our version also shows a hit; upstream may be right) and **Blade Plunge Lightning Bolts** (upstream adds
-   `melee`, +30% hit on the test character). Worldcutter Strike's `channelRelease` changes nothing (probe).
+   those 47 sets now use upstream's flags (specs say `"flags": ["auto"]`; our statMaps and baseMods stay). Of
+   the three that differ, ours kept only on **Worldcutter Blood-Enhanced** (upstream `hit = false` drops the hit; in game
+   Blood-Enhanced shows the Strike hit, so ours is right). The other two, Blade Plunge **Blood Ground** (upstream:
+   DoT only, no hit) and **Lightning Bolts** (upstream adds `melee`, +30% hit), also use upstream's flags since
+   2026-12-18, as no build uses Blade Plunge (owner's call); neither is checked in game. Worldcutter Strike's `channelRelease` changes nothing (probe).
 4. Lead the Crusade (Knight, node 52121): **damage resolved 2026-12-15** by upstream (#2806): with config
    "# of nearby Rare or Unique Enemies" = 1 (`multiplierNearbyRareOrUniqueEnemies`) the L90 endgame plan's Worldcutter
    goes 83,677 → 96,657 (+15.5%, as our custom mod). Its "15% less Damage taken" line does not move TotalEHP: not checked

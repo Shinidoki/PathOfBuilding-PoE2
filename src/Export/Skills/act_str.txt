@@ -1344,10 +1344,10 @@ statMap = {
 },
 #mods
 #set BladePlungeLightningBeamsPlayer
-#flags attack area
+#flags auto
 #mods
 #set BladePlungeBloodGroundPlayer
-#flags attack area duration
+#flags auto
 #mods
 #set BladePlungeSandDisksPlayer
 #flags auto

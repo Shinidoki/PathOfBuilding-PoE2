@@ -1,7 +1,6 @@
 {
  "flags": [
-  "attack",
-  "area"
+  "auto"
  ],
  "note": "Lightning bolts of charged blades; not melee assumed (like Buried Blade's zap)."
 }
