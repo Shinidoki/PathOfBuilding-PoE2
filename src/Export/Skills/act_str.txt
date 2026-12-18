@@ -1655,7 +1655,7 @@ statMap = {
 },
 #mods
 #set WorldcutterBloodPlayer
-#flags attack melee area duration
+#flags auto -channelRelease
 statMap = {
 	["world_cutter_damage_+%_final_per_additional_stage"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst", limit = 2 }),

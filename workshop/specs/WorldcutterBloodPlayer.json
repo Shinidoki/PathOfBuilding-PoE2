@@ -1,1 +1,1 @@
-{"flags": ["attack", "melee", "area", "duration"], "baseMods": ["skill(\"dotIsArea\", true)"], "statMap": {"world_cutter_damage_+%_final_per_additional_stage": ["mod(\"Damage\", \"MORE\", nil, 0, 0, { type = \"Multiplier\", var = \"WorldcutterStageAfterFirst\", limit = 2 })"]}}
+{"flags": ["auto", "-channelRelease"], "baseMods": ["skill(\"dotIsArea\", true)"], "statMap": {"world_cutter_damage_+%_final_per_additional_stage": ["mod(\"Damage\", \"MORE\", nil, 0, 0, { type = \"Multiplier\", var = \"WorldcutterStageAfterFirst\", limit = 2 })"]}}

@@ -28666,10 +28666,11 @@ skills["WorldcutterPlayer"] = {
 				},
 			},
 			baseFlags = {
-				attack = true,
-				melee = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				duration = true, -- duration stat with Duration type, duration stat on a damage over time skill
+				hit = false, -- stat set adds damage over time without hit damage
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			baseMods = {
 				skill("dotIsArea", true),

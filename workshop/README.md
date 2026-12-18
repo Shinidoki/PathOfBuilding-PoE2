@@ -75,7 +75,7 @@ Last updated: 2026-12-18.
 
 | Skill / support | Wired | Checked against game |
 |---|---|---|
-| Worldcutter (Strike, Blood, Sand) | flags; 150% more per Stage after the first, config "# of Stages on release" (`worldcutterStages`, default 3); own 2.67 s attack time; Sand-Enhanced takes melee modifiers; a skill's own DoT no longer takes melee modifiers (`CalcOffence.lua`, unless `dotIsMelee`; only Blood Ground has one) | partly (gem level 13 = 11+2, Combo Finisher II, Brutality II, Concentrated Area; 2026-12-12): Strike = Blood-Enhanced hit, Strike/Sand hit ratio 6.96 exact (fork was 9.8 without melee), durations 10.56 s / 1.58 s exact. Blood Ground is an area DoT (`dotIsArea`, 2026-12-13: Concentrated Area's 30% more applies). **Re-import 2026-12-13 (L44, real weapon and tree): hit exact** (phys 743.2–1384.8, fire 21.7–37.8, Sand wall 106.7–198.8 = game 743–1385 / 22–38 / 107–199; avg 1148.4 vs 1148.7), **Blood Ground exact** (64.4/s = base × 1.24 ring × 1.30 Concentrated Area). Accuracy 1124 vs game 1125 (L44, 2026-12-13). **Open: attack time 2.469 s vs game 2.44 s** (fork: 2.666 s base / 1.08 from gloves 7%, tree 3+3, Singular Purpose −5; the game needs about +9.3%). All speed lines on tree and items parse, no weapon-set nodes, no unmapped speed stat on the gem or its supports; cause unknown; not the Squire (2.44 s in town too) and not a missing global attack speed (Seething Metal's 0.77 s matches +8%), so likely Worldcutter's own base time (2.633 s would fit). Parked |
+| Worldcutter (Strike, Blood, Sand) | flags (upstream's since 2026-12-18: Blood-Enhanced is Blood Ground only, its hit is the Strike's); 150% more per Stage after the first, config "# of Stages on release" (`worldcutterStages`, default 3); own 2.67 s attack time; Sand-Enhanced takes melee modifiers; a skill's own DoT no longer takes melee modifiers (`CalcOffence.lua`, unless `dotIsMelee`; only Blood Ground has one) | partly (gem level 13 = 11+2, Combo Finisher II, Brutality II, Concentrated Area; 2026-12-12): Strike = Blood-Enhanced hit, Strike/Sand hit ratio 6.96 exact (fork was 9.8 without melee), durations 10.56 s / 1.58 s exact. Blood Ground is an area DoT (`dotIsArea`, 2026-12-13: Concentrated Area's 30% more applies). **Re-import 2026-12-13 (L44, real weapon and tree): hit exact** (phys 743.2–1384.8, fire 21.7–37.8, Sand wall 106.7–198.8 = game 743–1385 / 22–38 / 107–199; avg 1148.4 vs 1148.7), **Blood Ground exact** (64.4/s = base × 1.24 ring × 1.30 Concentrated Area). Accuracy 1124 vs game 1125 (L44, 2026-12-13). **Open: attack time 2.469 s vs game 2.44 s** (fork: 2.666 s base / 1.08 from gloves 7%, tree 3+3, Singular Purpose −5; the game needs about +9.3%). All speed lines on tree and items parse, no weapon-set nodes, no unmapped speed stat on the gem or its supports; cause unknown; not the Squire (2.44 s in town too) and not a missing global attack speed (Seething Metal's 0.77 s matches +8%), so likely Worldcutter's own base time (2.633 s would fit). Parked |
 | Bloodied Blade Strikes | flags; speed from upstream's `additionalAttackTime` (+0.5 s on the weapon's base time; our ×0.5625 calibration dropped 2026-12-15) | exact (gem level 9; gem level 13 on 2026-12-13: 404–754 / 12–21, avg 625.27, 1.16 s with Rapid Attacks II and 28% inc, 1.47 s with 1% inc) |
 | Bloodied Blade Explosion | flags incl. melee; speed as Strikes | exact (gem level 13: 493–918 / 14–25, avg 761.25; bleeding 147.9–275.4) |
 | Charged Slash Base / Readied Spin / Projectiles | flags; Spin damage 2B − 1 per level (`spin_levels.py`) | exact (gem levels 4, 10, 13; 2026-12-13 supported and unsupported, attack times 0.67 / 1.28 / 0.77 s) |
@@ -209,13 +209,13 @@ additive increase, the multiplier will drift.
    0.25.0 (on the fork they step aside, server `2f97ee2`). Delete them with their tests once no build needs
    the sword skills on 0.25.0.
 3. When upstream PoB wires these skills: merge, compare with our numbers, drop our versions.
-   **Upstream's inferred flags adopted 2026-12-18** (#2750, `#flags auto`): a probe build (the test character plus
-   one group per wired gem, 71 stat sets) gave identical numbers with upstream's flags on every set but three, so
-   those 47 sets now use upstream's flags (specs say `"flags": ["auto"]`; our statMaps and baseMods stay). Of
-   the three that differ, ours kept only on **Worldcutter Blood-Enhanced** (upstream `hit = false` drops the hit; in game
-   Blood-Enhanced shows the Strike hit, so ours is right). The other two, Blade Plunge **Blood Ground** (upstream:
-   DoT only, no hit) and **Lightning Bolts** (upstream adds `melee`, +30% hit), also use upstream's flags since
-   2026-12-18, as no build uses Blade Plunge (owner's call); neither is checked in game. Worldcutter Strike's `channelRelease` changes nothing (probe).
+   **Upstream's inferred flags adopted 2026-12-18** (#2750, `#flags auto`) on every wired set; all specs say
+   `"flags": ["auto", ...]`, our statMaps and baseMods stay. A probe build (the test character plus one group per
+   wired gem, 71 stat sets) gave identical numbers on all but three sets, which changed with the switch (owner's
+   call, to match upstream): **Worldcutter Blood-Enhanced** and **Blade Plunge Blood Ground** are DoT only
+   (`hit = false`: the hit belongs to the base set; in game the Blood-Enhanced tab shows the Strike's hit, i.e.
+   Blood Stance = the normal Strike + Blood Ground, so read the hit on Strike), and **Blade Plunge Lightning Bolts**
+   takes melee modifiers (+30% hit; not checked in game). Worldcutter Strike's `channelRelease` changes nothing (probe).
 4. Lead the Crusade (Knight, node 52121): **damage resolved 2026-12-15** by upstream (#2806): with config
    "# of nearby Rare or Unique Enemies" = 1 (`multiplierNearbyRareOrUniqueEnemies`) the L90 endgame plan's Worldcutter
    goes 83,677 → 96,657 (+15.5%, as our custom mod). Its "15% less Damage taken" line does not move TotalEHP: not checked
