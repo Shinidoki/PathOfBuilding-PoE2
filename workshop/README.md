@@ -212,8 +212,8 @@ additive increase, the multiplier will drift.
    **Upstream's inferred flags adopted 2026-12-18** (#2750, `#flags auto`): a probe build (the test character plus
    one group per wired gem, 71 stat sets) gave identical numbers with upstream's flags on every set but three, so
    those 47 sets now use upstream's flags (specs say `"flags": ["auto"]`; our statMaps and baseMods stay). Kept
-   ours on the three that differ, none checked in game: **Worldcutter Blood-Enhanced** (upstream `hit = false` drops
-   the hit; in game Blood-Enhanced shows the Strike hit), **Blade Plunge Blood Ground** (upstream `hit = false`: DoT
+   ours on the three that differ: **Worldcutter Blood-Enhanced** (upstream `hit = false` drops the hit; in game
+   Blood-Enhanced shows the Strike hit, so ours is right), and, neither checked in game, **Blade Plunge Blood Ground** (upstream `hit = false`: DoT
    only, our version also shows a hit; upstream may be right) and **Blade Plunge Lightning Bolts** (upstream adds
    `melee`, +30% hit on the test character). Worldcutter Strike's `channelRelease` changes nothing (probe).
 4. Lead the Crusade (Knight, node 52121): **damage resolved 2026-12-15** by upstream (#2806): with config
