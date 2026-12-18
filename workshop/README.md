@@ -213,8 +213,9 @@ additive increase, the multiplier will drift.
    Sand-Enhanced, Perforate Sand Disks, Sand Scour Sand Disks, Sandblast, Seething Metal; `hit = false` on Blade Plunge
    Blood Ground and Worldcutter Blood-Enhanced; `melee` on Blade Plunge Lightning Bolts and Blood Ground; `area` on
    Skewer (ours lacks it); `area` dropped on Blade Conduit, Earthrend (the Earthrend set) and Eviscerate. Worldcutter
-   Strike gets `channelRelease` (attack time from `minChannelTime`, `CalcOffence.lua`): a lead for its open 2.469 s vs
-   2.44 s attack time. Test each against tooltips before adopting.
+   Strike gets `channelRelease`: **no effect** (probe 2026-12-18, test character and L90 plan: time and hits identical);
+   in `CalcOffence.lua` it only acts through `hitTimeMultiplier`, which Worldcutter lacks, so it is no lead for the
+   2.469 s vs 2.44 s gap. Test the others against tooltips before adopting.
 4. Lead the Crusade (Knight, node 52121): **damage resolved 2026-12-15** by upstream (#2806): with config
    "# of nearby Rare or Unique Enemies" = 1 (`multiplierNearbyRareOrUniqueEnemies`) the L90 endgame plan's Worldcutter
    goes 83,677 → 96,657 (+15.5%, as our custom mod). Its "15% less Damage taken" line does not move TotalEHP: not checked
